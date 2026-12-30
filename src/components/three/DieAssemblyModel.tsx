@@ -101,7 +101,7 @@ export function DieAssemblyModel({
 
   // Smoothed internal animation state (zero React re-renders inside useFrame)
   const animState = useRef({
-    progress: scrollProgressRef.current,
+    progress: 0,
     explode: 0,
   });
 
@@ -191,6 +191,13 @@ export function DieAssemblyModel({
     };
   }, [textures]);
 
+  // Separate mutable ref handle for imperative Three.js frame updates
+  const materialsRef = useRef(materials);
+
+  useEffect(() => {
+    materialsRef.current = materials;
+  }, [materials]);
+
   const coilGeometry = useMemo(() => createCoilGeometry(), []);
   const wireframeGeo = useMemo(() => {
     const box = new THREE.BoxGeometry(3.46, 1.38, 2.26);
@@ -279,18 +286,19 @@ export function DieAssemblyModel({
     }
 
     // Stage 1 Raw Steel Block
+    const mats = materialsRef.current;
     if (rawBlockRef.current) {
       rawBlockRef.current.visible = rawVisibility > 0.01;
       const scale = 1 - (1 - rawVisibility) * 0.08;
       rawBlockRef.current.scale.set(scale, scale, scale);
-      syncOpacity(materials.rawSteel, rawVisibility);
+      syncOpacity(mats.rawSteel, rawVisibility);
     }
 
     // Stage 2 Blueprint Drawing Overlays
     if (blueprintRef.current) {
       blueprintRef.current.visible = blueprintWeight > 0.01;
-      materials.blueprintLine.opacity = blueprintWeight * 0.92;
-      materials.blueprintPlane.opacity = blueprintWeight * 0.78;
+      mats.blueprintLine.opacity = blueprintWeight * 0.92;
+      mats.blueprintPlane.opacity = blueprintWeight * 0.78;
       blueprintRef.current.position.y = -0.1 + (1 - blueprintWeight) * 0.18;
     }
 
@@ -300,14 +308,14 @@ export function DieAssemblyModel({
       machinedBaseRef.current.position.y = THREE.MathUtils.lerp(-0.78, -1.36, ex);
       const baseScale = THREE.MathUtils.lerp(0.92, 1, machinedVisibility);
       machinedBaseRef.current.scale.set(baseScale, baseScale, baseScale);
-      syncOpacity(materials.darkToolSteel, machinedVisibility);
-      syncOpacity(materials.groundSteel, machinedVisibility);
+      syncOpacity(mats.darkToolSteel, machinedVisibility);
+      syncOpacity(mats.groundSteel, machinedVisibility);
     }
 
     if (dieMatrixRef.current) {
       dieMatrixRef.current.visible = machinedVisibility > 0.01;
       dieMatrixRef.current.position.y = THREE.MathUtils.lerp(-0.34, -0.58, ex);
-      materials.cavityGlow.opacity = 0.18 + blueprintWeight * 0.4;
+      mats.cavityGlow.opacity = 0.18 + blueprintWeight * 0.4;
     }
 
     // Stages 4 & 5 Full Assembly Components

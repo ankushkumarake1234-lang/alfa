@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Send } from "lucide-react";
 import { COMPANY } from "@/config/company";
@@ -33,18 +33,11 @@ const SERVICE_OPTIONS = SERVICE_DETAILS.map((service) => ({
 export function ContactEnquiryForm() {
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
-  const [selectedService, setSelectedService] = useState("");
+  const urlService = resolveServiceSlug(searchParams.get("service"));
+  const [userService, setUserService] = useState<string | null>(null);
+  const selectedService = userService ?? urlService;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [validated, setValidated] = useState(false);
-
-  // Automatically populate the selected service when arriving via ?service=<slug>
-  useEffect(() => {
-    const resolved = resolveServiceSlug(searchParams.get("service"));
-    if (resolved) {
-      setSelectedService(resolved);
-      setErrors((prev) => ({ ...prev, service: undefined }));
-    }
-  }, [searchParams]);
 
   const validateField = (
     field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
@@ -280,7 +273,7 @@ export function ContactEnquiryForm() {
           errorId="enquiry-service-error"
           onBlur={handleBlur}
           onChange={(event) => {
-            setSelectedService(event.target.value);
+            setUserService(event.target.value);
             handleInput(event);
           }}
         />

@@ -102,22 +102,34 @@ export function ManufacturingJourney3D({
   const [shouldMountCanvas, setShouldMountCanvas] = useState(false);
   const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
   const [lowPower, setLowPower] = useState(false);
-  const [explodedOverride, setExplodedOverride] = useState<boolean | null>(null);
-  const [showHotspots, setShowHotspots] = useState(false);
-  const [activeHotspot, setActiveHotspot] = useState<ModelHotspot | null>(null);
+  const [overrideState, setOverrideState] = useState<{
+    stage: number;
+    value: boolean;
+  } | null>(null);
+  const [hotspotsState, setHotspotsState] = useState<{
+    stage: number;
+    show: boolean;
+  } | null>(null);
+  const [hotspotSelection, setHotspotSelection] = useState<{
+    stage: number;
+    spot: ModelHotspot | null;
+  } | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
   const [zoomSignal, setZoomSignal] = useState({ id: 0, delta: 0 });
 
-  // Reset manual explode override when user switches stage via scroll/click
-  useEffect(() => {
-    setExplodedOverride(null);
-    if (activeStageIndex >= 3) {
-      setShowHotspots(true);
-    } else if (activeStageIndex < 2) {
-      setShowHotspots(false);
-      setActiveHotspot(null);
-    }
-  }, [activeStageIndex]);
+  // Derive stage-scoped overrides so switching stages resets cleanly without effects
+  const explodedOverride =
+    overrideState?.stage === activeStageIndex ? overrideState.value : null;
+  const showHotspots =
+    hotspotsState?.stage === activeStageIndex
+      ? hotspotsState.show
+      : activeStageIndex >= 3;
+  const activeHotspot =
+    hotspotSelection?.stage === activeStageIndex ? hotspotSelection.spot : null;
+
+  const setActiveHotspot = (spot: ModelHotspot | null) => {
+    setHotspotSelection({ stage: activeStageIndex, spot });
+  };
 
   // Lazy-mount Three.js only when user scrolls near this section
   useEffect(() => {
@@ -148,9 +160,10 @@ export function ManufacturingJourney3D({
     explodedOverride !== null ? explodedOverride : activeStageIndex === 3;
 
   const toggleExplode = () => {
-    setExplodedOverride((prev) => {
-      const current = prev !== null ? prev : activeStageIndex === 3;
-      return !current;
+    setOverrideState((prev) => {
+      const current =
+        prev?.stage === activeStageIndex ? prev.value : activeStageIndex === 3;
+      return { stage: activeStageIndex, value: !current };
     });
   };
 
@@ -159,8 +172,8 @@ export function ManufacturingJourney3D({
   };
 
   const handleReset = () => {
-    setExplodedOverride(null);
-    setActiveHotspot(null);
+    setOverrideState(null);
+    setHotspotSelection(null);
     setResetSignal((prev) => prev + 1);
   };
 
@@ -272,10 +285,9 @@ export function ManufacturingJourney3D({
           <button
             type="button"
             onClick={() => {
-              setShowHotspots((prev) => {
-                if (prev) setActiveHotspot(null);
-                return !prev;
-              });
+              const nextShow = !showHotspots;
+              setHotspotsState({ stage: activeStageIndex, show: nextShow });
+              if (!nextShow) setActiveHotspot(null);
             }}
             aria-pressed={showHotspots}
             className={cn(
