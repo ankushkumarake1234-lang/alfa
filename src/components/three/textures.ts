@@ -104,7 +104,7 @@ function createBlueprintCanvas(size: number): HTMLCanvasElement {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.strokeStyle = "rgba(201, 30, 37, 0.85)";
+  ctx.strokeStyle = "rgba(210, 31, 43, 0.88)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(cx - 26, cy);

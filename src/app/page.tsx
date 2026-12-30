@@ -2,14 +2,14 @@ import { COMPANY } from "@/config/company";
 import { buildPageMetadata } from "@/config/seo";
 import { HeroSection } from "@/components/home/HeroSection";
 import { CompanyIntroSection } from "@/components/home/CompanyIntroSection";
-import { ManufacturingJourneySection } from "@/components/home/ManufacturingJourneySection";
 import { ServicesShowcaseSection } from "@/components/home/ServicesShowcaseSection";
+import { ManufacturingJourneySection } from "@/components/home/ManufacturingJourneySection";
 import { InfrastructureShowcaseSection } from "@/components/home/InfrastructureShowcaseSection";
 import { QualitySection } from "@/components/home/QualitySection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
 import { GalleryShowcaseSection } from "@/components/home/GalleryShowcaseSection";
-import { QuoteSection } from "@/components/home/QuoteSection";
+import { QuoteCtaSection } from "@/components/home/QuoteCtaSection";
 import { ContactSection } from "@/components/home/ContactSection";
 
 export const metadata = {
@@ -28,14 +28,14 @@ export default function HomePage() {
     <>
       <HeroSection />
       <CompanyIntroSection />
-      <ManufacturingJourneySection />
       <ServicesShowcaseSection />
+      <ManufacturingJourneySection />
       <InfrastructureShowcaseSection />
       <QualitySection />
       <WhyChooseSection />
       <IndustriesSection />
       <GalleryShowcaseSection />
-      <QuoteSection />
+      <QuoteCtaSection />
       <ContactSection />
     </>
   );

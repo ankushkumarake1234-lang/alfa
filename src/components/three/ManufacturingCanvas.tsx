@@ -200,8 +200,8 @@ export default function ManufacturingCanvas({
         onCreated={handleCreated}
         className="h-full w-full touch-pan-y cursor-grab active:cursor-grabbing"
       >
-        <color attach="background" args={["#0a0f1a"]} />
-        <fog attach="fog" args={["#0a0f1a", 12, 24]} />
+        <color attach="background" args={["#0a101c"]} />
+        <fog attach="fog" args={["#0a101c", 12, 24]} />
 
         {/* Studio metallic lighting rig — zero external HDRI fetch */}
         <ambientLight intensity={0.32} />
@@ -223,7 +223,7 @@ export default function ManufacturingCanvas({
           intensity={12}
           distance={12}
           decay={2}
-          color="#c91e25"
+          color="#d21f2b"
         />
 
         <Environment resolution={lowPower ? 128 : 256} frames={1}>
@@ -256,7 +256,7 @@ export default function ManufacturingCanvas({
             intensity={0.9}
             position={[0, 2, -6]}
             scale={4}
-            color="#c91e25"
+            color="#d21f2b"
           />
         </Environment>
 

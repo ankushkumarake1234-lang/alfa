@@ -20,7 +20,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 16);
+      setScrolled(window.scrollY > 12);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -116,33 +116,49 @@ export function Header() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 h-[var(--header-height)] w-full border-b transition-colors duration-200",
+          "sticky top-0 z-50 h-[var(--header-height)] w-full border-b bg-industrial-navy transition-shadow duration-200",
           scrolled
-            ? "border-metallic-silver/20 bg-midnight-navy/95 backdrop-blur-md"
-            : "border-metallic-silver/12 bg-midnight-navy/90 backdrop-blur-sm",
+            ? "border-pure-white/15 shadow-[0_8px_28px_rgba(10,16,28,0.32)]"
+            : "border-pure-white/10 shadow-[0_2px_10px_rgba(10,16,28,0.18)]",
         )}
       >
         <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          {/* Brand Wordmark */}
+          {/* Brand Logo Mark + Wordmark (clean geometric proportions) */}
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-3 py-1"
             aria-label={`${COMPANY.name} — Home`}
           >
-            <span
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 36 36"
+              fill="none"
               aria-hidden="true"
-              className="relative flex h-9 w-9 items-center justify-center border border-metallic-silver/40 bg-deep-blue/60"
+              className="shrink-0"
             >
-              <span className="font-display text-lg font-bold tracking-wider text-white">
-                A
-              </span>
-              <span className="absolute right-0 bottom-0 h-2 w-2 bg-industrial-red" />
-            </span>
+              <rect
+                x="1"
+                y="1"
+                width="34"
+                height="34"
+                rx="3"
+                fill="#1B3045"
+                stroke="#C5CBD3"
+                strokeOpacity="0.45"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M18 8L27 27H22.8L20.9 22.8H15.1L13.2 27H9L18 8ZM19.5 19.6L18 16L16.5 19.6H19.5Z"
+                fill="#FFFFFF"
+              />
+              <rect x="25" y="25" width="7" height="7" fill="#D21F2B" />
+            </svg>
             <span className="flex flex-col leading-none">
-              <span className="font-display text-xl font-bold uppercase tracking-[0.12em] text-white sm:text-2xl">
+              <span className="font-display text-[1.45rem] font-bold uppercase tracking-[0.12em] text-pure-white">
                 ALFA
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-metallic-silver">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-light-body">
                 Engineering
               </span>
             </span>
@@ -164,15 +180,15 @@ export function Header() {
                       className={cn(
                         "relative inline-flex min-h-11 items-center px-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150",
                         active
-                          ? "text-white"
-                          : "text-metallic-silver hover:text-white",
+                          ? "text-pure-white"
+                          : "text-pure-white/85 hover:text-pure-white",
                       )}
                     >
                       {item.label}
                       {active ? (
                         <span
                           aria-hidden="true"
-                          className="nav-active-indicator absolute inset-x-3.5 bottom-1.5 h-[2px] bg-industrial-red"
+                          className="nav-active-indicator absolute inset-x-3.5 bottom-1.5 h-[2px] bg-engineering-red"
                         />
                       ) : null}
                     </Link>
@@ -183,7 +199,7 @@ export function Header() {
 
             <Link
               href="/contact"
-              className="ml-4 inline-flex min-h-10 items-center gap-2 rounded-[2px] border border-industrial-red bg-industrial-red px-4 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-150 hover:border-red-hover hover:bg-red-hover"
+              className="ml-4 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-engineering-red px-4.5 text-xs font-semibold uppercase tracking-[0.1em] text-pure-white shadow-sm transition-colors duration-150 hover:bg-engineering-red-hover"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Enquire</span>
@@ -197,7 +213,7 @@ export function Header() {
             onClick={openDrawer}
             aria-controls={drawerId}
             aria-expanded={drawerOpen}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-metallic-silver/35 bg-navy-elevated px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white lg:hidden"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-pure-white/30 bg-deep-steel px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-pure-white transition-colors hover:border-pure-white lg:hidden"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
             <span>Menu</span>
@@ -226,8 +242,8 @@ export function Header() {
         <div ref={scrollerRef} className="nav-drawer-scroller">
           <div className="nav-drawer-spacer" aria-hidden="true" />
           <div ref={sheetRef} className="nav-drawer-sheet">
-            <div className="flex h-[var(--header-height)] items-center justify-between border-b border-metallic-silver/15 px-5">
-              <span className="font-display text-xl font-bold uppercase tracking-[0.12em] text-white">
+            <div className="flex h-[var(--header-height)] items-center justify-between border-b border-pure-white/15 px-5">
+              <span className="font-display text-xl font-bold uppercase tracking-[0.12em] text-pure-white">
                 {COMPANY.name}
               </span>
               <button
@@ -235,14 +251,14 @@ export function Header() {
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-metallic-silver/30 text-white transition-colors hover:border-industrial-red hover:bg-industrial-red/15"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-pure-white/30 text-pure-white transition-colors hover:border-engineering-red hover:bg-engineering-red"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <nav aria-label="Mobile" className="px-5 py-6">
-              <ul className="divide-y divide-metallic-silver/12">
+              <ul className="divide-y divide-pure-white/10">
                 {PRIMARY_NAV.map((item) => {
                   const active = isActive(item.href);
                   return (
@@ -254,15 +270,15 @@ export function Header() {
                         className={cn(
                           "flex min-h-13 items-center justify-between py-2 font-display text-2xl font-semibold uppercase tracking-[0.06em] transition-colors",
                           active
-                            ? "text-white"
-                            : "text-metallic-silver hover:text-white",
+                            ? "text-pure-white"
+                            : "text-light-body hover:text-pure-white",
                         )}
                       >
                         <span>{item.label}</span>
                         {active ? (
                           <span
                             aria-hidden="true"
-                            className="nav-active-indicator h-2 w-6 bg-industrial-red"
+                            className="nav-active-indicator h-2 w-6 bg-engineering-red"
                           />
                         ) : null}
                       </Link>
@@ -270,10 +286,21 @@ export function Header() {
                   );
                 })}
               </ul>
+
+              <div className="mt-6">
+                <Link
+                  href="/contact"
+                  onClick={closeDrawer}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-engineering-red px-5 text-xs font-semibold uppercase tracking-[0.12em] text-pure-white transition-colors hover:bg-engineering-red-hover"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>Enquire Now</span>
+                </Link>
+              </div>
             </nav>
 
-            <div className="space-y-3 border-t border-metallic-silver/15 bg-navy-elevated px-5 py-5 text-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-metallic-silver">
+            <div className="space-y-3 border-t border-pure-white/15 bg-midnight-black/60 px-5 py-5 text-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-light-body">
                 Direct Contact
               </p>
               <div className="flex flex-col gap-1.5">
@@ -281,14 +308,14 @@ export function Header() {
                   <a
                     key={phone.href}
                     href={phone.href}
-                    className="font-medium text-white hover:underline"
+                    className="font-medium text-pure-white hover:underline"
                   >
                     {phone.display}
                   </a>
                 ))}
                 <a
                   href={COMPANY.email.href}
-                  className="text-metallic-silver hover:text-white hover:underline break-all"
+                  className="break-all text-light-body hover:text-pure-white hover:underline"
                 >
                   {COMPANY.email.address}
                 </a>

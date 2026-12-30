@@ -25,17 +25,16 @@ export default function ContactPage() {
         description="Reach ALFA Engineering directly via phone, email, WhatsApp, or visit our Bhosari, Pune workshop. Selecting Request a Quote on any service page pre-fills the form below."
       />
 
-      <Section surface="elevated">
+      <Section surface="white">
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Confirmed Contact Details */}
-            <div className="space-y-6 lg:col-span-5">
-              <Panel accent corners className="space-y-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <Panel accent className="space-y-6 bg-metallic-grey">
                 <div>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-white">
+                  <h2 className="font-display text-2xl font-bold uppercase tracking-[0.03em] text-dark-heading">
                     Workshop Details
                   </h2>
-                  <p className="mt-1 text-sm text-metallic-silver">
+                  <p className="mt-1 text-sm text-dark-body">
                     Confirmed contact information
                   </p>
                 </div>
@@ -43,21 +42,21 @@ export default function ContactPage() {
                 <address className="space-y-5 text-sm not-italic">
                   <div className="flex items-start gap-3">
                     <MapPin
-                      className="mt-0.5 h-5 w-5 shrink-0 text-industrial-red"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-engineering-red"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-metallic-silver">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dark-body">
                         Address
                       </p>
-                      <p className="mt-1 leading-relaxed text-white">
+                      <p className="mt-1 leading-relaxed text-dark-heading">
                         {COMPANY.address.full}
                       </p>
                       <a
                         href={COMPANY.address.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-metallic-silver hover:text-white hover:underline"
+                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-engineering-red hover:underline"
                       >
                         <span>Open in Google Maps</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -67,11 +66,11 @@ export default function ContactPage() {
 
                   <div className="flex items-start gap-3">
                     <Phone
-                      className="mt-0.5 h-5 w-5 shrink-0 text-industrial-red"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-engineering-red"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-metallic-silver">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dark-body">
                         Phone
                       </p>
                       <div className="mt-1 flex flex-col gap-1">
@@ -79,7 +78,7 @@ export default function ContactPage() {
                           <a
                             key={phone.href}
                             href={phone.href}
-                            className="text-base font-medium text-white hover:underline"
+                            className="text-base font-semibold text-dark-heading hover:text-engineering-red hover:underline"
                           >
                             {phone.display}
                           </a>
@@ -90,16 +89,16 @@ export default function ContactPage() {
 
                   <div className="flex items-start gap-3">
                     <Mail
-                      className="mt-0.5 h-5 w-5 shrink-0 text-industrial-red"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-engineering-red"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-metallic-silver">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-dark-body">
                         Email
                       </p>
                       <a
                         href={COMPANY.email.href}
-                        className="mt-1 block break-all text-base font-medium text-white hover:underline"
+                        className="mt-1 block break-all text-base font-semibold text-dark-heading hover:text-engineering-red hover:underline"
                       >
                         {COMPANY.email.address}
                       </a>
@@ -107,7 +106,7 @@ export default function ContactPage() {
                   </div>
                 </address>
 
-                <div className="border-t border-metallic-silver/15 pt-5">
+                <div className="border-t border-border-light pt-5">
                   <Button
                     href={COMPANY.whatsapp.url}
                     variant="secondary"
@@ -118,19 +117,18 @@ export default function ContactPage() {
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>Message on WhatsApp</span>
                   </Button>
-                  <p className="mt-2 text-center text-xs text-metallic-silver">
+                  <p className="mt-2 text-center text-xs text-dark-body">
                     Opens WhatsApp Web/App (frontend link only).
                   </p>
                 </div>
               </Panel>
             </div>
 
-            {/* Accessible Frontend-Only Enquiry Form */}
             <div className="lg:col-span-7">
-              <Panel corners className="p-6 sm:p-8">
+              <Panel className="bg-metallic-grey p-6 sm:p-8 lg:p-10">
                 <Suspense
                   fallback={
-                    <p className="py-12 text-center text-sm text-metallic-silver">
+                    <p className="py-12 text-center text-sm text-dark-body">
                       Loading enquiry form…
                     </p>
                   }

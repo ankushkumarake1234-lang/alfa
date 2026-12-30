@@ -153,7 +153,7 @@ export function DieAssemblyModel({
     });
 
     const industrialRed = new THREE.MeshStandardMaterial({
-      color: "#c91e25",
+      color: "#d21f2b",
       metalness: 0.45,
       roughness: 0.34,
     });
@@ -173,7 +173,7 @@ export function DieAssemblyModel({
     });
 
     const cavityGlow = new THREE.MeshBasicMaterial({
-      color: "#c91e25",
+      color: "#d21f2b",
       transparent: true,
       opacity: 0.28,
     });

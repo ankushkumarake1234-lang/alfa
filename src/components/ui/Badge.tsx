@@ -3,19 +3,16 @@ import { cn } from "@/lib/cn";
 
 export interface BadgeProps {
   children: ReactNode;
-  variant?: "default" | "accent" | "placeholder" | "metallic";
+  variant?: "default" | "accent" | "placeholder" | "metallic" | "dark";
   className?: string;
 }
 
 const VARIANT_CLASSES: Record<NonNullable<BadgeProps["variant"]>, string> = {
-  default:
-    "border-metallic-silver/25 bg-navy-elevated text-metallic-silver",
-  accent:
-    "border-industrial-red/60 bg-industrial-red/15 text-white",
-  placeholder:
-    "border-metallic-silver/40 bg-deep-blue/60 text-white",
-  metallic:
-    "border-metallic-silver/35 bg-metallic-surface text-white",
+  default: "border-border-light bg-metallic-grey text-dark-heading",
+  accent: "border-engineering-red/30 bg-engineering-red/10 text-engineering-red",
+  placeholder: "border-industrial-navy/20 bg-metallic-grey text-dark-body",
+  metallic: "border-pure-white/25 bg-pure-white/10 text-pure-white",
+  dark: "border-border-dark bg-midnight-black text-light-body",
 };
 
 export function Badge({
@@ -26,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]",
+        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.13em]",
         VARIANT_CLASSES[variant],
         className,
       )}

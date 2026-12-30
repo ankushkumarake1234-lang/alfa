@@ -8,15 +8,10 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with ${COMPANY.name} on WhatsApp (opens in new tab)`}
-      className="fixed right-5 bottom-5 z-40 inline-flex min-h-13 items-center gap-2.5 rounded-[2px] border border-metallic-silver/40 bg-midnight-navy px-4 text-sm font-semibold uppercase tracking-[0.08em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-colors duration-150 hover:border-industrial-red hover:bg-deep-blue sm:right-6 sm:bottom-6"
+      className="group fixed right-4 bottom-4 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-whatsapp text-pure-white shadow-[0_8px_24px_rgba(16,38,61,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover hover:shadow-[0_12px_28px_rgba(16,38,61,0.34)] sm:right-6 sm:bottom-6 sm:h-14 sm:w-14"
     >
-      <span
-        className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-industrial-red text-white"
-        aria-hidden="true"
-      >
-        <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
-      </span>
-      <span className="hidden sm:inline">WhatsApp</span>
+      <MessageCircle className="h-7 w-7 fill-pure-white/15" strokeWidth={2.1} aria-hidden="true" />
+      <span className="visually-hidden">Chat on WhatsApp</span>
     </a>
   );
 }

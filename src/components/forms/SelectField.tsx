@@ -39,14 +39,18 @@ export function SelectField({
       >
         {placeholder ? <option value="">{placeholder}</option> : null}
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-midnight-navy text-white">
+          <option
+            key={opt.value}
+            value={opt.value}
+            className="bg-pure-white text-dark-heading"
+          >
             {opt.label}
           </option>
         ))}
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-metallic-silver"
+        className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-dark-body"
       />
     </div>
   );

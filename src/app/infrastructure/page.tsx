@@ -25,31 +25,30 @@ export default function InfrastructurePage() {
         description="Structured equipment directory and facility layout awaiting verified machine brands, table sizes, quantities, and original shop-floor photographs."
       />
 
-      {/* Facility Overview */}
-      <Section surface="elevated" bordered>
+      <Section surface="white" bordered>
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <Panel accent corners className="lg:col-span-6">
-              <h2 className="font-display text-3xl font-bold uppercase tracking-[0.025em] text-white">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
+              <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading sm:text-4xl">
                 Manufacturing Facility Overview
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-metallic-silver sm:text-base">
+              <p className="text-base leading-relaxed text-dark-body">
                 Located at {COMPANY.address.full}, the workshop supports core
                 tooling and machining workflows including press tools, plastic
                 moulds, jigs &amp; fixtures, standard die sets, mould bases,
                 precision tool room work, jig boring, and CNC wire cut jobs.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-metallic-silver">
+              <p className="text-sm leading-relaxed text-dark-body">
                 Specific floor area measurements, overhead crane capacities, and
                 machine specifications are intentionally left unstated until
                 verified records are provided by {COMPANY.name}.
               </p>
-              <div className="mt-7">
-                <Button href="/contact" variant="outline" size="md">
+              <div className="pt-2">
+                <Button href="/contact" variant="primary" size="md">
                   Request Facility Details
                 </Button>
               </div>
-            </Panel>
+            </div>
 
             <div className="lg:col-span-6">
               <MediaPlaceholder
@@ -64,21 +63,20 @@ export default function InfrastructurePage() {
         </Container>
       </Section>
 
-      {/* Equipment Description Cards */}
-      <Section surface="navy" bordered>
+      <Section surface="steel" bordered>
         <Container>
           <div className="mb-10 max-w-2xl">
-            <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-metallic-silver">
+            <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-light-body">
               <span
-                className="inline-block h-[2px] w-8 bg-industrial-red"
+                className="inline-block h-[2px] w-8 bg-engineering-red"
                 aria-hidden="true"
               />
               <span>Equipment Sections</span>
             </p>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-pure-white sm:text-4xl">
               Machinery Gallery &amp; Descriptions
             </h2>
-            <p className="mt-3 text-sm text-metallic-silver">
+            <p className="mt-3 text-sm text-light-body">
               Images below are representative visuals illustrating each process
               section — replace with actual machine photos when available.
             </p>
@@ -86,8 +84,12 @@ export default function InfrastructurePage() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {EDITABLE_MACHINES.map((machine) => (
-              <Panel key={machine.id} corners className="flex flex-col gap-5">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-metallic-silver/18 bg-midnight-navy">
+              <Panel
+                key={machine.id}
+                tone="dark"
+                className="flex flex-col gap-5 bg-industrial-navy"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-midnight-black">
                   {machine.image ? (
                     <Image
                       src={machine.image}
@@ -97,33 +99,33 @@ export default function InfrastructurePage() {
                       className="object-cover"
                     />
                   ) : null}
-                  <span className="absolute bottom-3 left-3 bg-midnight-navy/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-metallic-silver">
+                  <span className="absolute bottom-3 left-3 rounded-[2px] bg-midnight-black/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-light-body">
                     Representative · Replace with {machine.expectedImagePath}
                   </span>
                 </div>
 
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red-text">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-red-on-dark">
                     {machine.section}
                   </p>
-                  <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.03em] text-white">
+                  <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.025em] text-pure-white">
                     {machine.equipmentName}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-metallic-silver">
+                  <p className="mt-2.5 text-sm leading-relaxed text-light-body">
                     {machine.purpose}
                   </p>
                 </div>
 
-                <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-metallic-silver/15 pt-4 text-xs sm:grid-cols-2">
+                <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-pure-white/15 pt-4 text-xs sm:grid-cols-2">
                   <div>
-                    <dt className="text-metallic-silver">Make / Model</dt>
-                    <dd className="font-semibold text-white">
+                    <dt className="text-light-body">Make / Model</dt>
+                    <dd className="font-semibold text-pure-white">
                       {machine.makeOrModel}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-metallic-silver">Quantity</dt>
-                    <dd className="font-semibold text-white">
+                    <dt className="text-light-body">Quantity</dt>
+                    <dd className="font-semibold text-pure-white">
                       {machine.quantity}
                     </dd>
                   </div>
@@ -134,16 +136,15 @@ export default function InfrastructurePage() {
         </Container>
       </Section>
 
-      {/* Editable Technical Specification Ledger */}
-      <Section surface="elevated">
+      <Section surface="grey">
         <Container>
           <div className="mb-8 max-w-2xl">
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-white">
+            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading">
               Editable Machine Specification Table
             </h2>
-            <p className="mt-2 text-sm text-metallic-silver">
+            <p className="mt-2 text-sm text-dark-body">
               Centralized in{" "}
-              <code className="font-mono text-white">
+              <code className="font-mono text-dark-heading">
                 src/config/internal-pages.ts
               </code>{" "}
               for straightforward updates once verified equipment records are
@@ -151,13 +152,13 @@ export default function InfrastructurePage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto border border-metallic-silver/20 bg-midnight-navy">
+          <div className="overflow-x-auto rounded-[4px] border border-border-light bg-pure-white shadow-[0_6px_18px_rgba(16,38,61,0.05)]">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <caption className="sr-only">
                 Editable machine specification directory awaiting verification
               </caption>
               <thead>
-                <tr className="border-b border-metallic-silver/20 text-[11px] font-semibold uppercase tracking-[0.16em] text-metallic-silver">
+                <tr className="border-b border-border-light bg-industrial-navy text-[11px] font-semibold uppercase tracking-[0.15em] text-pure-white">
                   <th scope="col" className="px-5 py-4">
                     Equipment
                   </th>
@@ -175,25 +176,23 @@ export default function InfrastructurePage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-metallic-silver/12">
+              <tbody className="divide-y divide-border-light">
                 {EDITABLE_MACHINES.map((row) => (
                   <tr key={row.id}>
                     <th
                       scope="row"
-                      className="px-5 py-4 font-display text-lg font-semibold uppercase tracking-[0.03em] text-white"
+                      className="px-5 py-4 font-display text-lg font-bold uppercase tracking-[0.025em] text-dark-heading"
                     >
                       {row.equipmentName}
                     </th>
-                    <td className="px-5 py-4 text-metallic-silver">
+                    <td className="px-5 py-4 text-dark-body">
                       {row.makeOrModel}
                     </td>
-                    <td className="px-5 py-4 text-metallic-silver">
-                      {row.quantity}
-                    </td>
-                    <td className="px-5 py-4 text-metallic-silver">
+                    <td className="px-5 py-4 text-dark-body">{row.quantity}</td>
+                    <td className="px-5 py-4 text-dark-body">
                       {row.capacityOrTravel}
                     </td>
-                    <td className="px-5 py-4 font-mono text-[11px] text-metallic-silver/85">
+                    <td className="px-5 py-4 font-mono text-[11px] text-dark-body">
                       {row.status}
                     </td>
                   </tr>

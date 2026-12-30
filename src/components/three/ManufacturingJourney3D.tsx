@@ -195,14 +195,14 @@ export function ManufacturingJourney3D({
       <div
         role="region"
         aria-label="Interactive 3D illustrative press tool manufacturing sequence"
-        className="relative aspect-[16/11] w-full overflow-hidden border border-metallic-silver/25 bg-midnight-navy sm:aspect-[16/10]"
+        className="relative aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-pure-white/18 bg-midnight-black sm:aspect-[16/10]"
       >
         {/* Top status bar */}
         <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex items-center justify-between gap-2">
-          <span className="border border-metallic-silver/30 bg-midnight-navy/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+          <span className="rounded-[2px] border border-pure-white/25 bg-midnight-black/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-pure-white backdrop-blur-xs">
             Illustrative 3D Model
           </span>
-          <span className="hidden border border-metallic-silver/20 bg-midnight-navy/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-metallic-silver sm:inline">
+          <span className="hidden rounded-[2px] border border-pure-white/18 bg-midnight-black/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-light-body sm:inline">
             Drag to rotate 360°
           </span>
         </div>
@@ -264,7 +264,7 @@ export function ManufacturingJourney3D({
       <div
         role="toolbar"
         aria-label="3D model controls"
-        className="flex flex-wrap items-center justify-between gap-2 border border-metallic-silver/18 bg-midnight-navy px-2.5 py-2"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-pure-white/15 bg-industrial-navy px-2.5 py-2"
       >
         <div className="flex flex-wrap items-center gap-1.5">
           <button

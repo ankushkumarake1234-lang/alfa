@@ -20,15 +20,17 @@ export function ManufacturingJourneySection() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (prefersReducedMotion || !sectionRef.current || !stepsContainerRef.current) {
+    if (
+      prefersReducedMotion ||
+      !sectionRef.current ||
+      !stepsContainerRef.current
+    ) {
       return;
     }
 
     const ctx = gsap.context(() => {
       const totalSteps = MANUFACTURING_JOURNEY.length;
 
-      // Single continuous ScrollTrigger driving the 3D scene via mutable ref
-      // (zero React re-renders per scroll frame, page scrolling never trapped)
       ScrollTrigger.create({
         trigger: stepsContainerRef.current,
         start: "top 65%",
@@ -47,7 +49,6 @@ export function ManufacturingJourneySection() {
         },
       });
 
-      // Restrained reveal animation on each stage copy block
       const steps =
         stepsContainerRef.current?.querySelectorAll<HTMLElement>(
           "[data-journey-step]",
@@ -55,7 +56,7 @@ export function ManufacturingJourneySection() {
       steps?.forEach((step) => {
         gsap.fromTo(
           step.querySelectorAll("[data-journey-reveal]"),
-          { y: 18, opacity: 0.45 },
+          { y: 16, opacity: 0.55 },
           {
             y: 0,
             opacity: 1,
@@ -63,7 +64,7 @@ export function ManufacturingJourneySection() {
             ease: "power2.out",
             scrollTrigger: {
               trigger: step,
-              start: "top 78%",
+              start: "top 80%",
               toggleActions: "play none none reverse",
             },
           },
@@ -93,36 +94,35 @@ export function ManufacturingJourneySection() {
     <section
       ref={sectionRef}
       id="journey"
-      className="relative border-b border-metallic-silver/15 bg-navy-elevated py-20 sm:py-28 lg:py-32"
+      className="relative border-b border-pure-white/10 bg-midnight-black py-20 text-light-body sm:py-24 lg:py-28"
     >
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Sticky left rail — interactive 3D manufacturing sequence */}
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-24">
-              <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-metallic-silver">
+              <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-light-body">
                 <span
-                  className="inline-block h-[2px] w-8 bg-industrial-red"
+                  className="inline-block h-[2px] w-8 bg-engineering-red"
                   aria-hidden="true"
                 />
                 <span>3D Manufacturing Journey</span>
               </p>
 
-              <h2 className="font-display text-3xl font-bold uppercase leading-[0.96] tracking-[0.02em] text-white sm:text-4xl lg:text-5xl">
+              <h2 className="font-display text-3xl font-bold uppercase leading-[0.98] tracking-[0.015em] text-pure-white sm:text-4xl lg:text-[2.75rem]">
                 From Steel Block to Finished Tooling
               </h2>
 
-              {/* Progress Rail */}
               <div className="mt-6 mb-5">
-                <div className="flex items-center justify-between text-xs font-mono text-metallic-silver">
+                <div className="flex items-center justify-between font-mono text-xs text-light-body">
                   <span>
                     Stage {activeStep.number} / 0{MANUFACTURING_JOURNEY.length}
                   </span>
-                  <span className="text-white">{activeStep.title}</span>
+                  <span className="text-pure-white">{activeStep.title}</span>
                 </div>
-                <div className="mt-2 h-[2px] w-full bg-metallic-silver/20">
+                <div className="mt-2 h-[2px] w-full bg-pure-white/15">
                   <div
-                    className="h-full bg-industrial-red transition-all duration-300"
+                    className="h-full bg-engineering-red transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -142,7 +142,7 @@ export function ManufacturingJourneySection() {
           <div className="lg:col-span-6 lg:pt-8">
             <ol
               ref={stepsContainerRef}
-              className="divide-y divide-metallic-silver/15 border-y border-metallic-silver/15"
+              className="divide-y divide-pure-white/12 border-y border-pure-white/12"
             >
               {MANUFACTURING_JOURNEY.map((step, index) => {
                 const isActive = index === activeIndex;
@@ -150,7 +150,7 @@ export function ManufacturingJourneySection() {
                   <li
                     key={step.number}
                     data-journey-step
-                    className="group py-10 sm:py-14 lg:py-20"
+                    className="group py-10 sm:py-14 lg:py-18"
                   >
                     <button
                       type="button"
@@ -163,8 +163,8 @@ export function ManufacturingJourneySection() {
                         className={cn(
                           "font-display text-5xl font-bold leading-none tracking-[0.02em] transition-colors duration-200 sm:col-span-3 sm:text-6xl",
                           isActive
-                            ? "text-white"
-                            : "text-metallic-silver/35 group-hover:text-metallic-silver/70",
+                            ? "text-pure-white"
+                            : "text-light-body/35 group-hover:text-light-body/75",
                         )}
                       >
                         {step.number}
@@ -174,10 +174,10 @@ export function ManufacturingJourneySection() {
                         <div className="flex items-center gap-3">
                           <h3
                             className={cn(
-                              "font-display text-2xl font-bold uppercase tracking-[0.04em] transition-colors duration-200 sm:text-3xl",
+                              "font-display text-2xl font-bold uppercase tracking-[0.03em] transition-colors duration-200 sm:text-3xl",
                               isActive
-                                ? "text-white"
-                                : "text-white/80 group-hover:text-white",
+                                ? "text-pure-white"
+                                : "text-pure-white/80 group-hover:text-pure-white",
                             )}
                           >
                             {step.title}
@@ -185,16 +185,16 @@ export function ManufacturingJourneySection() {
                           {isActive ? (
                             <span
                               aria-hidden="true"
-                              className="inline-block h-[2px] w-7 bg-industrial-red"
+                              className="inline-block h-[2px] w-7 bg-engineering-red"
                             />
                           ) : null}
                         </div>
 
-                        <p className="mt-3 max-w-lg text-sm leading-relaxed text-metallic-silver sm:text-base">
+                        <p className="mt-3 max-w-lg text-sm leading-relaxed text-light-body sm:text-base">
                           {step.description}
                         </p>
 
-                        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-metallic-silver">
+                        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-light-body">
                           {step.stageCue}
                         </p>
                       </div>

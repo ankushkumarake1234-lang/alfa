@@ -75,11 +75,10 @@ export function GalleryClient() {
 
   return (
     <div className="space-y-10">
-      {/* Category Filters */}
       <div
         role="group"
         aria-label="Filter gallery by category"
-        className="flex flex-wrap items-center gap-2 border-b border-metallic-silver/15 pb-6"
+        className="flex flex-wrap items-center gap-2 border-b border-border-light pb-6"
       >
         {GALLERY_CATEGORIES.map((category) => {
           const isActive = category === activeCategory;
@@ -98,17 +97,17 @@ export function GalleryClient() {
                 setSelectedIndex(null);
               }}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 border px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
+                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] border px-4 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
                 isActive
-                  ? "border-industrial-red bg-industrial-red text-white"
-                  : "border-metallic-silver/30 bg-midnight-navy text-metallic-silver hover:border-white hover:text-white",
+                  ? "border-engineering-red bg-engineering-red text-pure-white shadow-sm"
+                  : "border-border-light bg-pure-white text-dark-heading hover:border-industrial-navy hover:bg-industrial-navy hover:text-pure-white",
               )}
             >
               <span>{category}</span>
               <span
                 className={cn(
                   "font-mono text-[11px]",
-                  isActive ? "text-white" : "text-metallic-silver",
+                  isActive ? "text-pure-white" : "text-dark-body",
                 )}
               >
                 {count}
@@ -118,46 +117,45 @@ export function GalleryClient() {
         })}
       </div>
 
-      {/* Responsive Gallery Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredItems.map((item, index) => (
           <figure
             key={item.id}
-            className="group border border-metallic-silver/18 bg-midnight-navy"
+            className="group overflow-hidden rounded-[4px] border border-border-light bg-pure-white shadow-[0_6px_18px_rgba(16,38,61,0.06)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(16,38,61,0.11)]"
           >
             <button
               type="button"
               onClick={(e) => openLightbox(index, e.currentTarget)}
               aria-label={`View full screen: ${item.title}`}
-              className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden text-left"
+              className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-industrial-navy text-left"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
                 sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-midnight-navy/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100"
+                className="absolute inset-0 bg-gradient-to-t from-midnight-black/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100"
               />
               <span
                 aria-hidden="true"
-                className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center border border-metallic-silver/40 bg-midnight-navy/85 text-white transition-colors group-hover:border-industrial-red group-hover:bg-industrial-red"
+                className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-[4px] bg-industrial-navy/85 text-pure-white transition-colors group-hover:bg-engineering-red"
               >
                 <Maximize2 className="h-4 w-4" />
               </span>
-              <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.16em] text-metallic-silver">
+              <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.15em] text-pure-white">
                 {item.category}
               </span>
             </button>
 
-            <figcaption className="space-y-1 p-4">
-              <p className="font-display text-lg font-bold uppercase tracking-[0.04em] text-white">
+            <figcaption className="space-y-1 p-5">
+              <p className="font-display text-xl font-bold uppercase tracking-[0.025em] text-dark-heading">
                 {item.title}
               </p>
-              <p className="text-xs leading-relaxed text-metallic-silver">
+              <p className="text-xs leading-relaxed text-dark-body">
                 Representative visual — not verified company photo
               </p>
             </figcaption>
@@ -178,17 +176,17 @@ export function GalleryClient() {
             closeLightbox();
           }
         }}
-        className="m-auto w-full max-w-6xl border border-metallic-silver/30 bg-midnight-navy p-0 text-white backdrop:bg-black/88 backdrop:backdrop-blur-xs"
+        className="m-auto w-full max-w-6xl overflow-hidden rounded-[4px] border border-pure-white/20 bg-midnight-black p-0 text-pure-white backdrop:bg-black/88 backdrop:backdrop-blur-xs"
       >
         {activeItem ? (
           <div className="flex flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-metallic-silver/18 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-4 border-b border-pure-white/15 bg-industrial-navy px-5 py-3.5">
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red-text">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red-on-dark">
                   {activeItem.category} · {(selectedIndex ?? 0) + 1} /{" "}
                   {filteredItems.length}
                 </p>
-                <h2 className="truncate font-display text-xl font-bold uppercase tracking-[0.04em] text-white sm:text-2xl">
+                <h2 className="truncate font-display text-xl font-bold uppercase tracking-[0.04em] text-pure-white sm:text-2xl">
                   {activeItem.title}
                 </h2>
               </div>
@@ -198,7 +196,7 @@ export function GalleryClient() {
                 onClick={closeLightbox}
                 aria-label="Close full-screen viewer"
                 autoFocus
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-metallic-silver/35 text-white transition-colors hover:border-industrial-red hover:bg-industrial-red"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-pure-white/30 text-pure-white transition-colors hover:border-engineering-red hover:bg-engineering-red"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -219,7 +217,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous image"
-                    className="absolute top-1/2 left-3 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-metallic-silver/40 bg-midnight-navy/85 text-white transition-colors hover:border-white hover:bg-industrial-red"
+                    className="absolute top-1/2 left-3 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] border border-pure-white/40 bg-industrial-navy/85 text-pure-white transition-colors hover:bg-engineering-red"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -227,7 +225,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={showNext}
                     aria-label="Next image"
-                    className="absolute top-1/2 right-3 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-metallic-silver/40 bg-midnight-navy/85 text-white transition-colors hover:border-white hover:bg-industrial-red"
+                    className="absolute top-1/2 right-3 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] border border-pure-white/40 bg-industrial-navy/85 text-pure-white transition-colors hover:bg-engineering-red"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -235,7 +233,7 @@ export function GalleryClient() {
               ) : null}
             </div>
 
-            <div className="border-t border-metallic-silver/18 px-5 py-3.5 text-xs leading-relaxed text-metallic-silver sm:text-sm">
+            <div className="border-t border-pure-white/15 bg-industrial-navy px-5 py-3.5 text-xs leading-relaxed text-light-body sm:text-sm">
               {activeItem.caption}
             </div>
           </div>

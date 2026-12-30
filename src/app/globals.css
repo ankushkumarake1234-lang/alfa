@@ -1,42 +1,60 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core ALFA Engineering Palette */
-  --color-midnight-navy: #0a0f1a;
-  --color-industrial-red: #c91e25;
-  --color-metallic-silver: #a1a9b3;
-  --color-deep-blue: #183552;
-  --color-white: #ffffff;
+  /* Core ALFA Engineering Industrial Colour System */
+  --color-industrial-navy: #10263d;
+  --color-midnight-black: #0a101c;
+  --color-deep-steel: #1b3045;
+  --color-metallic-grey: #f0f3f6;
+  --color-pure-white: #ffffff;
+  --color-engineering-red: #d21f2b;
+  --color-dark-heading: #10263d;
+  --color-light-body: #c5cbd3;
+  --color-dark-body: #526071;
 
-  /* Derived Surface & Hairline Tokens (anchored to core palette) */
-  --color-navy-elevated: #0f1726;
-  --color-navy-panel: #111b2e;
-  --color-blue-border: #24476b;
-  --color-silver-dim: #737d89;
-  --color-red-hover: #a8181e;
+  /* Derived Interactive & Contrast-Safe Tokens */
+  --color-engineering-red-hover: #b31924;
+  --color-red-on-dark: #ff8a8e;
+  --color-border-light: #d7dee6;
+  --color-border-dark: rgba(197, 203, 211, 0.18);
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1fb85a;
+
+  /* Legacy aliases mapped to new exact system tokens */
+  --color-midnight-navy: #0a101c;
+  --color-industrial-red: #d21f2b;
+  --color-metallic-silver: #c5cbd3;
+  --color-deep-blue: #1b3045;
+  --color-white: #ffffff;
+  --color-navy-elevated: #10263d;
+  --color-navy-panel: #1b3045;
+  --color-blue-border: #2a4663;
+  --color-red-hover: #b31924;
   --color-red-text: #ff8a8e;
 
   /* Typography */
   --font-display: var(--font-barlow-condensed), "Barlow Condensed", Arial, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Radii - Sharp precision-machined geometry */
+  /* Unified Border Radius System */
   --radius-none: 0px;
   --radius-xs: 2px;
   --radius-sm: 4px;
+  --radius-md: 6px;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --header-height: 4.75rem;
   --drawer-backdrop: 0;
-  --surface-grid-line: rgba(161, 169, 179, 0.06);
-  --surface-grid-line-strong: rgba(161, 169, 179, 0.14);
+  --surface-grid-dark: rgba(197, 203, 211, 0.06);
+  --surface-grid-dark-strong: rgba(197, 203, 211, 0.12);
+  --surface-grid-light: rgba(16, 38, 61, 0.05);
 }
 
 html {
-  background-color: var(--color-midnight-navy);
-  color: var(--color-white);
+  background-color: var(--color-industrial-navy);
+  color: var(--color-dark-heading);
   font-family: var(--font-sans);
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
   overflow-x: clip;
@@ -50,43 +68,33 @@ html {
 
 body {
   min-height: 100svh;
-  background-color: var(--color-midnight-navy);
-  color: var(--color-white);
+  background-color: var(--color-pure-white);
+  color: var(--color-dark-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
-/* Precision engineering grid backdrop */
+/* Precision engineering grid patterns */
 .bg-machined-grid {
   background-image:
-    linear-gradient(to right, var(--surface-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--surface-grid-line) 1px, transparent 1px);
+    linear-gradient(to right, var(--surface-grid-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid-dark) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .bg-machined-grid-dense {
   background-image:
-    linear-gradient(to right, var(--surface-grid-line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--surface-grid-line-strong) 1px, transparent 1px);
+    linear-gradient(to right, var(--surface-grid-dark-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid-dark-strong) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Subtle metallic surface sheen */
-.bg-metallic-surface {
-  background: linear-gradient(
-    145deg,
-    rgba(24, 53, 82, 0.36) 0%,
-    rgba(10, 15, 26, 0.94) 55%,
-    rgba(17, 27, 46, 0.85) 100%
-  );
-}
-
-.bg-hero-lighting {
-  background:
-    radial-gradient(ellipse 65% 55% at 78% 18%, rgba(24, 53, 82, 0.42), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 15% 85%, rgba(201, 30, 37, 0.08), transparent 75%),
-    var(--color-midnight-navy);
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, var(--surface-grid-light) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid-light) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 /* Typography helpers */
@@ -108,9 +116,14 @@ p {
 
 /* High-contrast keyboard focus ring */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-white);
+  outline: 2px solid var(--color-industrial-navy);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--color-industrial-red);
+  box-shadow: 0 0 0 4px var(--color-engineering-red);
+}
+
+:where(.bg-midnight-black, .bg-industrial-navy, .bg-deep-steel, .bg-engineering-red)
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-pure-white);
 }
 
 /* Screen-reader-only utility */
@@ -133,45 +146,50 @@ p {
   inset-inline-start: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-industrial-red);
-  color: var(--color-white);
+  background-color: var(--color-engineering-red);
+  color: var(--color-pure-white);
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border: 1px solid var(--color-white);
+  border: 1px solid var(--color-pure-white);
+  border-radius: var(--radius-xs);
 }
 
-/* Accessible form controls: show error state only after interaction */
+/* Light-surface accessible form controls */
 .form-control {
   width: 100%;
   min-height: 48px;
-  padding: 0.75rem 0.875rem;
+  padding: 0.75rem 0.9rem;
   font: inherit;
   font-size: max(1rem, 1em);
   line-height: 1.5;
-  color: var(--color-white);
-  background-color: var(--color-navy-elevated);
-  border: 1px solid rgba(161, 169, 179, 0.32);
-  border-radius: var(--radius-xs);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  color: var(--color-dark-heading);
+  background-color: var(--color-pure-white);
+  border: 1px solid #c3cdd8;
+  border-radius: var(--radius-sm);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .form-control::placeholder {
-  color: rgba(161, 169, 179, 0.65);
+  color: #6b7888;
 }
 
 .form-control:hover {
-  border-color: rgba(161, 169, 179, 0.58);
+  border-color: #8c9aab;
+}
+
+.form-control:focus {
+  border-color: var(--color-industrial-navy);
 }
 
 .form-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #f05257;
-  background-color: rgba(201, 30, 37, 0.12);
+  border-color: var(--color-engineering-red);
+  background-color: #fff5f5;
 }
 
 .form-control:is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(161, 169, 179, 0.68);
+  border-color: #1f6f52;
 }
 
 @media (pointer: coarse) {
@@ -196,8 +214,8 @@ p {
 }
 
 .nav-drawer::backdrop {
-  background: #05080f;
-  opacity: calc(var(--drawer-backdrop) * 0.78);
+  background: #060b14;
+  opacity: calc(var(--drawer-backdrop) * 0.72);
 }
 
 .nav-drawer-scroller {
@@ -228,9 +246,9 @@ p {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100svh;
-  background-color: var(--color-midnight-navy);
-  border-inline-start: 1px solid rgba(161, 169, 179, 0.22);
-  color: var(--color-white);
+  background-color: var(--color-industrial-navy);
+  border-inline-start: 1px solid rgba(197, 203, 211, 0.22);
+  color: var(--color-pure-white);
   overflow-y: auto;
   scroll-snap-align: end;
   scrollbar-width: none;
@@ -267,7 +285,6 @@ p {
   }
 }
 
-/* Forced colors mode support */
 @media (forced-colors: active) {
   .nav-active-indicator {
     forced-color-adjust: none;
@@ -275,7 +292,7 @@ p {
   }
 }
 
-/* Subtle route transition (respects prefers-reduced-motion) */
+/* Subtle route transition */
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -289,6 +306,6 @@ p {
 
 @media (prefers-reduced-motion: no-preference) {
   .page-transition {
-    animation: page-enter 280ms ease-out both;
+    animation: page-enter 260ms ease-out both;
   }
 }

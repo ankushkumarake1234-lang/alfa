@@ -6,13 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 
 export default function NotFound() {
   return (
-    <Section surface="grid" spacing="spacious" className="min-h-[60svh] flex items-center">
+    <Section surface="grey" spacing="spacious" className="flex min-h-[60svh] items-center">
       <Container size="narrow" className="text-center">
         <Badge variant="accent">Error 404</Badge>
-        <h1 className="mt-5 font-display text-5xl font-bold uppercase tracking-[0.02em] text-white sm:text-6xl">
+        <h1 className="mt-5 font-display text-5xl font-bold uppercase tracking-[0.02em] text-dark-heading sm:text-6xl">
           Page Not Found
         </h1>
-        <p className="mx-auto mt-4 max-w-lg text-base text-metallic-silver">
+        <p className="mx-auto mt-4 max-w-lg text-base text-dark-body">
           The requested page does not exist or has moved. Use the primary
           navigation or return to the ALFA Engineering home page.
         </p>

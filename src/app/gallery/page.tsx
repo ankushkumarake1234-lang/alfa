@@ -21,7 +21,7 @@ export default function GalleryPage() {
         description="Filter representative visuals by category and open any image in the accessible full-screen viewer. All images shown are representative visuals awaiting verified ALFA Engineering photographs."
       />
 
-      <Section surface="elevated">
+      <Section surface="grey">
         <Container>
           <GalleryClient />
         </Container>

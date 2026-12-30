@@ -133,11 +133,11 @@ export function ContactEnquiryForm() {
       <div className="space-y-1">
         <h2
           id="enquiry-form-heading"
-          className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-white sm:text-3xl"
+          className="font-display text-2xl font-bold uppercase tracking-[0.03em] text-dark-heading sm:text-3xl"
         >
           Project Enquiry Form
         </h2>
-        <p className="text-sm text-metallic-silver">
+        <p className="text-sm text-dark-body">
           Frontend validation only. No submissions are stored or transmitted to
           a backend yet.
         </p>
@@ -300,7 +300,7 @@ export function ContactEnquiryForm() {
         />
       </FormField>
 
-      <fieldset className="border-t border-metallic-silver/15 pt-4">
+      <fieldset className="border-t border-border-light pt-4">
         <legend className="visually-hidden">Contact preferences</legend>
         <CheckboxField
           id="enquiry-callback"
@@ -314,7 +314,7 @@ export function ContactEnquiryForm() {
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Validate Enquiry</span>
         </Button>
-        <Button href={COMPANY.email.href} variant="outline" size="lg" external>
+        <Button href={COMPANY.email.href} variant="outline-dark" size="lg" external>
           Email Directly
         </Button>
       </div>
