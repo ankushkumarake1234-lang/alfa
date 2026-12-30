@@ -1,4 +1,5 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Suspense } from "react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { COMPANY } from "@/config/company";
 import { buildPageMetadata } from "@/config/seo";
 import { PageIntro } from "@/components/layout/PageIntro";
@@ -21,13 +22,13 @@ export default function ContactPage() {
         breadcrumbLabel="Contact"
         eyebrow="Get In Touch"
         title={`Contact ${COMPANY.name}`}
-        description="Reach ALFA Engineering directly using the verified phone numbers, email, or Bhosari, Pune workshop address below. The enquiry form is a frontend-only accessible preview."
+        description="Reach ALFA Engineering directly via phone, email, WhatsApp, or visit our Bhosari, Pune workshop. Selecting Request a Quote on any service page pre-fills the form below."
       />
 
       <Section surface="elevated">
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Verified Contact Details */}
+            {/* Confirmed Contact Details */}
             <div className="space-y-6 lg:col-span-5">
               <Panel accent corners className="space-y-6">
                 <div>
@@ -35,7 +36,7 @@ export default function ContactPage() {
                     Workshop Details
                   </h2>
                   <p className="mt-1 text-sm text-metallic-silver">
-                    Verified contact information
+                    Confirmed contact information
                   </p>
                 </div>
 
@@ -52,6 +53,15 @@ export default function ContactPage() {
                       <p className="mt-1 leading-relaxed text-white">
                         {COMPANY.address.full}
                       </p>
+                      <a
+                        href={COMPANY.address.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-metallic-silver hover:text-white hover:underline"
+                      >
+                        <span>Open in Google Maps</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
 
@@ -109,7 +119,7 @@ export default function ContactPage() {
                     <span>Message on WhatsApp</span>
                   </Button>
                   <p className="mt-2 text-center text-xs text-metallic-silver">
-                    Opens WhatsApp Web/App (no Business API integrated yet).
+                    Opens WhatsApp Web/App (frontend link only).
                   </p>
                 </div>
               </Panel>
@@ -118,7 +128,15 @@ export default function ContactPage() {
             {/* Accessible Frontend-Only Enquiry Form */}
             <div className="lg:col-span-7">
               <Panel corners className="p-6 sm:p-8">
-                <ContactEnquiryForm />
+                <Suspense
+                  fallback={
+                    <p className="py-12 text-center text-sm text-metallic-silver">
+                      Loading enquiry form…
+                    </p>
+                  }
+                >
+                  <ContactEnquiryForm />
+                </Suspense>
               </Panel>
             </div>
           </div>
