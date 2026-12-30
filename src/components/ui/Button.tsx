@@ -7,8 +7,7 @@ export type ButtonVariant =
   | "secondary"
   | "outline"
   | "outline-dark"
-  | "white"
-  | "outline-white"
+  | "outline-black"
   | "ghost";
 
 export type ButtonSize = "sm" | "md" | "lg";
@@ -35,32 +34,30 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-engineering-red text-pure-white border border-engineering-red hover:bg-engineering-red-hover hover:border-engineering-red-hover shadow-sm",
+    "bg-industrial-yellow text-carbon-black border border-industrial-yellow hover:bg-industrial-yellow-hover hover:border-industrial-yellow-hover shadow-sm",
   secondary:
-    "bg-industrial-navy text-pure-white border border-industrial-navy hover:bg-deep-steel hover:border-deep-steel shadow-sm",
+    "bg-carbon-black text-pure-white border border-carbon-black hover:bg-deep-charcoal hover:border-deep-charcoal shadow-sm",
   outline:
-    "bg-transparent text-pure-white border border-pure-white/45 hover:border-pure-white hover:bg-pure-white/10",
+    "bg-transparent text-pure-white border border-pure-white/40 hover:border-industrial-yellow hover:text-industrial-yellow",
   "outline-dark":
-    "bg-transparent text-dark-heading border border-industrial-navy/30 hover:border-industrial-navy hover:bg-industrial-navy hover:text-pure-white",
-  white:
-    "bg-pure-white text-dark-heading border border-pure-white hover:bg-metallic-grey shadow-sm",
-  "outline-white":
-    "bg-transparent text-pure-white border border-pure-white/75 hover:bg-pure-white hover:text-engineering-red",
+    "bg-transparent text-carbon-black border border-carbon-black/25 hover:border-carbon-black hover:bg-carbon-black hover:text-pure-white",
+  "outline-black":
+    "bg-transparent text-carbon-black border border-carbon-black/45 hover:bg-carbon-black hover:text-industrial-yellow",
   ghost:
-    "bg-transparent text-dark-body border border-transparent hover:text-dark-heading hover:bg-industrial-navy/5",
+    "bg-transparent text-secondary-text border border-transparent hover:text-carbon-black hover:bg-carbon-black/5",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-4 text-xs",
-  md: "min-h-11 px-5.5 text-xs sm:text-sm",
-  lg: "min-h-12.5 px-7 text-sm",
+  sm: "min-h-10 px-5 text-[13px]",
+  md: "min-h-11.5 px-6 text-sm",
+  lg: "min-h-13 px-7 text-[15px]",
 };
 
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", className, children } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-[4px] font-semibold uppercase tracking-[0.09em] transition-all duration-150 cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.005em] transition-all duration-150 cursor-pointer disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap active:scale-[0.98]",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,

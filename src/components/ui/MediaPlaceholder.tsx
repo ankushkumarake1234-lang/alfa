@@ -25,9 +25,9 @@ const KIND_META: Record<
   MediaPlaceholderKind,
   { tag: string; Icon: typeof ImageIcon }
 > = {
-  photo: { tag: "Photo Placeholder", Icon: ImageIcon },
-  video: { tag: "Video Placeholder", Icon: Film },
-  model: { tag: "3D Model Slot (.glb)", Icon: Box },
+  photo: { tag: "Photo placeholder", Icon: ImageIcon },
+  video: { tag: "Video placeholder", Icon: Film },
+  model: { tag: "3D model slot (.glb)", Icon: Box },
 };
 
 export function MediaPlaceholder({
@@ -45,26 +45,21 @@ export function MediaPlaceholder({
   return (
     <figure
       className={cn(
-        "relative flex w-full flex-col justify-between overflow-hidden rounded-[4px] border border-dashed p-5 sm:p-6",
+        "relative flex w-full flex-col justify-between overflow-hidden rounded-[24px] border border-dashed p-6",
         isDark
-          ? "border-light-body/35 bg-midnight-black/60 bg-machined-grid-dense"
-          : "border-industrial-navy/25 bg-metallic-grey bg-blueprint-light",
+          ? "border-pure-white/25 bg-deep-charcoal bg-machined-grid"
+          : "border-border-neutral bg-steel-grey/60 bg-blueprint-light",
         ASPECT_CLASSES[aspect],
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-engineering-red"
-      />
-
       <div className="relative z-10">
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
+            "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
             isDark
-              ? "border-light-body/30 bg-deep-steel text-pure-white"
-              : "border-industrial-navy/20 bg-pure-white text-dark-heading",
+              ? "border-pure-white/20 bg-carbon-black text-pure-white"
+              : "border-border-neutral bg-pure-white text-primary-text",
           )}
         >
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -75,8 +70,8 @@ export function MediaPlaceholder({
       <figcaption className="relative z-10 mt-auto space-y-1.5 pt-6">
         <p
           className={cn(
-            "font-display text-lg font-bold uppercase tracking-[0.03em] sm:text-xl",
-            isDark ? "text-pure-white" : "text-dark-heading",
+            "font-display text-xl font-semibold tracking-[-0.01em]",
+            isDark ? "text-pure-white" : "text-primary-text",
           )}
         >
           {label}
@@ -84,8 +79,8 @@ export function MediaPlaceholder({
         {description ? (
           <p
             className={cn(
-              "max-w-md text-xs leading-relaxed sm:text-sm",
-              isDark ? "text-light-body" : "text-dark-body",
+              "max-w-md text-sm leading-relaxed",
+              isDark ? "text-light-text" : "text-secondary-text",
             )}
           >
             {description}
@@ -93,11 +88,11 @@ export function MediaPlaceholder({
         ) : null}
         <p
           className={cn(
-            "font-mono text-[11px] break-all",
-            isDark ? "text-light-body/85" : "text-dark-body",
+            "font-mono text-xs break-all",
+            isDark ? "text-light-text/80" : "text-secondary-text",
           )}
         >
-          Asset slot: {expectedPath}
+          {expectedPath}
         </p>
       </figcaption>
     </figure>

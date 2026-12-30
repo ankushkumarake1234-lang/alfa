@@ -55,19 +55,19 @@ export default async function ServiceDetailPage({
       <PageIntro
         breadcrumbLabel={service.shortTitle}
         parentBreadcrumb={{ label: "Services", href: "/services" }}
-        eyebrow={`Service ${service.code}`}
+        eyebrow="Service Details"
         title={service.title}
         description={service.tagline}
       />
 
-      <Section surface="white" bordered>
+      <Section surface="off-white" bordered>
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading sm:text-4xl">
-                Service Overview
+              <h2 className="font-display text-[clamp(1.8rem,3vw,2.5rem)] font-bold tracking-[-0.02em] text-primary-text">
+                Service overview
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-dark-body sm:text-lg">
+              <p className="mt-4 max-w-prose text-base leading-relaxed text-secondary-text sm:text-[1.0625rem]">
                 {service.intro}
               </p>
 
@@ -82,13 +82,13 @@ export default async function ServiceDetailPage({
                 </Button>
                 <Button href="/services" variant="outline-dark" size="lg">
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>All Services</span>
+                  <span>All services</span>
                 </Button>
               </div>
             </div>
 
             <figure className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-border-light bg-industrial-navy shadow-[0_14px_34px_rgba(16,38,61,0.1)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-border-neutral bg-deep-charcoal shadow-[0_16px_38px_rgba(21,23,25,0.08)]">
                 {service.image ? (
                   <Image
                     src={service.image}
@@ -100,11 +100,9 @@ export default async function ServiceDetailPage({
                   />
                 ) : null}
               </div>
-              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-dark-body">
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary-text">
                 <span>{service.title} — category visual</span>
-                <span className="font-mono text-[11px]">
-                  Representative image · actual photo pending
-                </span>
+                <span>Representative image · actual photo pending</span>
               </figcaption>
             </figure>
           </div>
@@ -114,31 +112,31 @@ export default async function ServiceDetailPage({
       <Section surface="grey" bordered>
         <Container>
           <div className="max-w-2xl">
-            <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-dark-body">
+            <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-carbon-black">
               <span
-                className="inline-block h-[2px] w-8 bg-engineering-red"
+                className="inline-block h-2 w-2 rounded-full bg-industrial-yellow"
                 aria-hidden="true"
               />
               <span>Process Workflow</span>
             </p>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading sm:text-4xl">
-              How {service.shortTitle} Are Executed
+            <h2 className="font-display text-[clamp(1.8rem,3vw,2.5rem)] font-bold tracking-[-0.02em] text-primary-text">
+              How {service.shortTitle.toLowerCase()} are executed
             </h2>
           </div>
 
-          <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {service.processSteps.map((phase) => (
               <li
                 key={phase.step}
-                className="rounded-[4px] border-t-2 border-t-engineering-red border-x border-b border-x-border-light border-b-border-light bg-pure-white p-6 shadow-[0_4px_14px_rgba(16,38,61,0.05)]"
+                className="rounded-[16px] border border-border-neutral bg-pure-white p-6 shadow-[0_4px_14px_rgba(21,23,25,0.04)]"
               >
-                <span className="font-mono text-xs font-semibold tracking-[0.16em] text-engineering-red">
-                  STEP {phase.step}
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-industrial-yellow text-xs font-bold text-carbon-black">
+                  {phase.step}
                 </span>
-                <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-[0.025em] text-dark-heading sm:text-2xl">
+                <h3 className="mt-4 font-display text-lg font-semibold text-primary-text">
                   {phase.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-dark-body">
+                <p className="mt-2 text-sm leading-relaxed text-secondary-text">
                   {phase.detail}
                 </p>
               </li>
@@ -151,18 +149,18 @@ export default async function ServiceDetailPage({
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading">
-                Typical Applications
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-text sm:text-3xl">
+                Typical applications
               </h2>
-              <ul className="mt-6 space-y-3.5 border-t border-border-light pt-6">
+              <ul className="mt-6 space-y-3.5 border-t border-border-neutral pt-6">
                 {service.applications.map((app) => (
                   <li
                     key={app}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-dark-heading sm:text-base"
+                    className="flex items-start gap-3 text-[15px] leading-relaxed text-primary-text"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-engineering-red"
+                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-industrial-yellow"
                     />
                     <span>{app}</span>
                   </li>
@@ -171,24 +169,24 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="lg:col-span-7">
-              <Panel accent className="bg-metallic-grey p-6 sm:p-8">
-                <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading">
-                  Technical Specifications
+              <Panel accent className="bg-off-white p-6 sm:p-8">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-text sm:text-3xl">
+                  Technical specifications
                 </h2>
-                <p className="mt-2 text-sm text-dark-body">
+                <p className="mt-2 text-sm text-secondary-text">
                   {service.specsNote}
                 </p>
 
-                <dl className="mt-6 divide-y divide-border-light border-y border-border-light text-sm">
+                <dl className="mt-6 divide-y divide-border-neutral border-y border-border-neutral text-sm">
                   {service.specs.map((row) => (
                     <div
                       key={row.parameter}
                       className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-2 sm:gap-4"
                     >
-                      <dt className="font-medium text-dark-body">
+                      <dt className="font-medium text-secondary-text">
                         {row.parameter}
                       </dt>
-                      <dd className="font-semibold text-dark-heading">
+                      <dd className="font-semibold text-primary-text">
                         {row.value}
                       </dd>
                     </div>
@@ -201,8 +199,8 @@ export default async function ServiceDetailPage({
                     variant="secondary"
                     size="md"
                   >
-                    <span>Discuss {service.shortTitle} Specs</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <span>Discuss {service.shortTitle} specs</span>
+                    <ArrowUpRight className="h-4 w-4 text-industrial-yellow" aria-hidden="true" />
                   </Button>
                 </div>
               </Panel>
@@ -214,14 +212,14 @@ export default async function ServiceDetailPage({
       <Section surface="grey">
         <Container>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading">
-              Related Services
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-text sm:text-3xl">
+              Related services
             </h2>
             <Link
               href="/services"
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-dark-heading hover:text-engineering-red"
+              className="text-sm font-semibold text-primary-text underline decoration-industrial-yellow decoration-2 underline-offset-4"
             >
-              Browse All 7 Categories
+              Browse all 7 categories
             </Link>
           </div>
 
@@ -230,22 +228,21 @@ export default async function ServiceDetailPage({
               <Link
                 key={rel.slug}
                 href={`/services/${rel.slug}`}
-                className="group flex flex-col justify-between rounded-[4px] border border-border-light bg-pure-white p-6 shadow-[0_6px_18px_rgba(16,38,61,0.05)] transition-all hover:-translate-y-0.5 hover:border-industrial-navy/35"
+                className="group flex flex-col justify-between rounded-[20px] border border-border-neutral bg-pure-white p-6 shadow-[0_6px_18px_rgba(21,23,25,0.04)] transition-all hover:-translate-y-1 hover:border-carbon-black/25"
               >
                 <div>
-                  <span className="font-mono text-xs font-semibold tracking-[0.16em] text-engineering-red">
-                    {rel.code}
-                  </span>
-                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-[0.025em] text-dark-heading">
+                  <h3 className="font-display text-xl font-semibold text-primary-text">
                     {rel.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-dark-body">
+                  <p className="mt-2 text-sm leading-relaxed text-secondary-text">
                     {rel.tagline}
                   </p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-dark-heading group-hover:text-engineering-red">
-                  <span>View Service</span>
-                  <ArrowUpRight className="h-4 w-4 text-engineering-red" aria-hidden="true" />
+                <span className="mt-6 inline-flex items-center justify-between text-sm font-semibold text-primary-text">
+                  <span>View details</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-steel-grey transition-colors group-hover:bg-industrial-yellow">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </span>
               </Link>
             ))}

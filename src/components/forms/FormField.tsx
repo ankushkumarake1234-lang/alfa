@@ -28,18 +28,18 @@ export function FormField({
     <div className={cn("flex flex-col", className)}>
       <label
         htmlFor={id}
-        className="mb-1.5 text-xs font-semibold uppercase tracking-[0.11em] text-dark-heading"
+        className="mb-1.5 text-sm font-medium text-primary-text"
       >
         {label}
         {required ? (
-          <span className="ml-1 text-engineering-red" aria-hidden="true">
+          <span className="ml-1 text-error" aria-hidden="true">
             *
           </span>
         ) : null}
       </label>
 
       {hint ? (
-        <span id={hintId} className="mb-1.5 text-xs text-dark-body">
+        <span id={hintId} className="mb-1.5 text-xs text-secondary-text">
           {hint}
         </span>
       ) : null}
@@ -49,7 +49,7 @@ export function FormField({
       {errorMessage ? (
         <p
           id={errorId}
-          className="mt-1.5 flex items-start gap-1.5 text-sm leading-snug text-engineering-red"
+          className="mt-1.5 flex items-start gap-1.5 text-sm leading-snug text-error"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{errorMessage}</span>

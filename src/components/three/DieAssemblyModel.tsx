@@ -109,20 +109,20 @@ export function DieAssemblyModel({
 
   const materials = useMemo(() => {
     const rawSteel = new THREE.MeshStandardMaterial({
-      color: "#5d6876",
-      metalness: 0.86,
-      roughness: 0.42,
+      color: "#767f8a",
+      metalness: 0.85,
+      roughness: 0.36,
       bumpMap: textures.steelBump,
-      bumpScale: 0.015,
+      bumpScale: 0.014,
       roughnessMap: textures.steelRoughness,
       transparent: true,
       opacity: 1,
     });
 
     const groundSteel = new THREE.MeshStandardMaterial({
-      color: "#9aa5b1",
-      metalness: 0.92,
-      roughness: 0.24,
+      color: "#b4bcc6",
+      metalness: 0.9,
+      roughness: 0.22,
       bumpMap: textures.steelBump,
       bumpScale: 0.008,
       roughnessMap: textures.steelRoughness,
@@ -131,9 +131,9 @@ export function DieAssemblyModel({
     });
 
     const darkToolSteel = new THREE.MeshStandardMaterial({
-      color: "#2a394b",
-      metalness: 0.88,
-      roughness: 0.3,
+      color: "#383e46",
+      metalness: 0.84,
+      roughness: 0.28,
       bumpMap: textures.steelBump,
       bumpScale: 0.01,
       transparent: true,
@@ -153,13 +153,13 @@ export function DieAssemblyModel({
     });
 
     const industrialRed = new THREE.MeshStandardMaterial({
-      color: "#d21f2b",
-      metalness: 0.45,
-      roughness: 0.34,
+      color: "#f4c430",
+      metalness: 0.5,
+      roughness: 0.3,
     });
 
     const blueprintLine = new THREE.LineBasicMaterial({
-      color: "#7ec8ff",
+      color: "#f4c430",
       transparent: true,
       opacity: 0,
     });
@@ -173,9 +173,9 @@ export function DieAssemblyModel({
     });
 
     const cavityGlow = new THREE.MeshBasicMaterial({
-      color: "#d21f2b",
+      color: "#f4c430",
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.32,
     });
 
     return {
@@ -613,8 +613,8 @@ export function DieAssemblyModel({
                     aria-pressed={isSelected}
                     className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border text-[11px] font-bold transition-transform duration-150 ${
                       isSelected
-                        ? "scale-110 border-white bg-industrial-red text-white shadow-[0_0_0_4px_rgba(201,30,37,0.35)]"
-                        : "border-white/80 bg-midnight-navy/90 text-white hover:scale-110 hover:bg-industrial-red"
+                        ? "scale-110 border-carbon-black bg-industrial-yellow text-carbon-black shadow-[0_0_0_4px_rgba(244,196,48,0.35)]"
+                        : "border-industrial-yellow/90 bg-carbon-black/92 text-industrial-yellow hover:scale-110 hover:bg-industrial-yellow hover:text-carbon-black"
                     }`}
                   >
                     {spot.label}

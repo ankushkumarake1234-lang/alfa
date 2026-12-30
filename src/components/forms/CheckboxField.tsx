@@ -19,12 +19,12 @@ export function CheckboxField({
       <input
         id={id}
         type="checkbox"
-        className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded-[2px] border border-[#b4c0cc] bg-pure-white accent-engineering-red"
+        className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded-[4px] border border-border-neutral bg-pure-white accent-carbon-black"
         {...props}
       />
       <label
         htmlFor={id}
-        className="cursor-pointer text-sm leading-relaxed text-dark-body"
+        className="cursor-pointer text-sm leading-relaxed text-secondary-text"
       >
         {label}
       </label>

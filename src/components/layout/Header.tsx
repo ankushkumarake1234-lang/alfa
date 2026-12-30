@@ -20,7 +20,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 18);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -114,62 +114,53 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-50 h-[var(--header-height)] w-full border-b bg-industrial-navy transition-shadow duration-200",
-          scrolled
-            ? "border-pure-white/15 shadow-[0_8px_28px_rgba(10,16,28,0.32)]"
-            : "border-pure-white/10 shadow-[0_2px_10px_rgba(10,16,28,0.18)]",
-        )}
-      >
-        <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          {/* Brand Logo Mark + Wordmark (clean geometric proportions) */}
+      {/* Floating Pill Industrial Yellow Navigation Bar */}
+      <div className="pointer-events-none fixed inset-x-0 top-4 z-50 px-3 sm:top-5 sm:px-6 lg:px-8">
+        <header
+          className={cn(
+            "pointer-events-auto mx-auto flex h-15 w-full max-w-7xl items-center justify-between gap-2 rounded-full bg-industrial-yellow px-3.5 text-carbon-black transition-shadow duration-200 sm:h-16 sm:px-5 lg:px-4 xl:px-6",
+            scrolled
+              ? "shadow-[0_14px_34px_rgba(21,23,25,0.28)] ring-1 ring-carbon-black/10"
+              : "shadow-[0_10px_26px_rgba(21,23,25,0.2)]",
+          )}
+        >
+          {/* Preserved geometric ALFA logo identity */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-3 py-1"
+            className="flex shrink-0 items-center gap-2.5 rounded-full py-1 pr-2"
             aria-label={`${COMPANY.name} — Home`}
           >
             <svg
-              width="36"
-              height="36"
+              width="34"
+              height="34"
               viewBox="0 0 36 36"
               fill="none"
               aria-hidden="true"
               className="shrink-0"
             >
-              <rect
-                x="1"
-                y="1"
-                width="34"
-                height="34"
-                rx="3"
-                fill="#1B3045"
-                stroke="#C5CBD3"
-                strokeOpacity="0.45"
-                strokeWidth="1.5"
-              />
+              <rect x="0" y="0" width="36" height="36" rx="18" fill="#151719" />
               <path
-                d="M18 8L27 27H22.8L20.9 22.8H15.1L13.2 27H9L18 8ZM19.5 19.6L18 16L16.5 19.6H19.5Z"
+                d="M18 8.5L26.5 26.5H22.6L20.8 22.5H15.2L13.4 26.5H9.5L18 8.5ZM19.5 19.3L18 15.8L16.5 19.3H19.5Z"
                 fill="#FFFFFF"
               />
-              <rect x="25" y="25" width="7" height="7" fill="#D21F2B" />
+              <circle cx="26.5" cy="10.5" r="2.75" fill="#F4C430" />
             </svg>
             <span className="flex flex-col leading-none">
-              <span className="font-display text-[1.45rem] font-bold uppercase tracking-[0.12em] text-pure-white">
+              <span className="font-display text-base font-bold tracking-[-0.02em] text-carbon-black sm:text-lg">
                 ALFA
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-light-body">
+              <span className="text-[10px] font-semibold tracking-[0.08em] text-carbon-black/80">
                 Engineering
               </span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation Pills */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {PRIMARY_NAV.map((item) => {
                 const active = isActive(item.href);
                 return (
@@ -178,19 +169,13 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative inline-flex min-h-11 items-center px-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150",
+                        "inline-flex min-h-10 items-center rounded-full px-3 text-[13.5px] font-medium whitespace-nowrap transition-colors duration-150 xl:px-3.5 xl:text-[14.5px]",
                         active
-                          ? "text-pure-white"
-                          : "text-pure-white/85 hover:text-pure-white",
+                          ? "bg-carbon-black text-pure-white shadow-xs"
+                          : "text-carbon-black hover:bg-carbon-black/10",
                       )}
                     >
                       {item.label}
-                      {active ? (
-                        <span
-                          aria-hidden="true"
-                          className="nav-active-indicator absolute inset-x-3.5 bottom-1.5 h-[2px] bg-engineering-red"
-                        />
-                      ) : null}
                     </Link>
                   </li>
                 );
@@ -199,29 +184,29 @@ export function Header() {
 
             <Link
               href="/contact"
-              className="ml-4 inline-flex min-h-10 items-center gap-2 rounded-[4px] bg-engineering-red px-4.5 text-xs font-semibold uppercase tracking-[0.1em] text-pure-white shadow-sm transition-colors duration-150 hover:bg-engineering-red-hover"
+              className="ml-2 inline-flex min-h-10.5 shrink-0 items-center gap-1.5 rounded-full bg-carbon-black px-4.5 text-[13.5px] font-semibold text-industrial-yellow whitespace-nowrap shadow-xs transition-colors duration-150 hover:bg-deep-charcoal xl:ml-3 xl:px-5 xl:text-[14px]"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Enquire</span>
             </Link>
           </nav>
 
-          {/* Mobile Menu Trigger */}
+          {/* Mobile Menu Pill Button */}
           <button
             ref={openBtnRef}
             type="button"
             onClick={openDrawer}
             aria-controls={drawerId}
             aria-expanded={drawerOpen}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-pure-white/30 bg-deep-steel px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-pure-white transition-colors hover:border-pure-white lg:hidden"
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-carbon-black px-4 text-sm font-semibold text-industrial-yellow transition-colors hover:bg-deep-charcoal lg:hidden"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
             <span>Menu</span>
           </button>
-        </div>
-      </header>
+        </header>
+      </div>
 
-      {/* Mobile Navigation Drawer (<dialog> with native scroll snap) */}
+      {/* Accessible Native Mobile Drawer */}
       <dialog
         ref={dialogRef}
         id={drawerId}
@@ -242,8 +227,8 @@ export function Header() {
         <div ref={scrollerRef} className="nav-drawer-scroller">
           <div className="nav-drawer-spacer" aria-hidden="true" />
           <div ref={sheetRef} className="nav-drawer-sheet">
-            <div className="flex h-[var(--header-height)] items-center justify-between border-b border-pure-white/15 px-5">
-              <span className="font-display text-xl font-bold uppercase tracking-[0.12em] text-pure-white">
+            <div className="flex h-20 items-center justify-between border-b border-pure-white/10 px-6">
+              <span className="font-display text-lg font-bold tracking-[-0.01em] text-pure-white">
                 {COMPANY.name}
               </span>
               <button
@@ -251,14 +236,14 @@ export function Header() {
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
                 autoFocus
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-pure-white/30 text-pure-white transition-colors hover:border-engineering-red hover:bg-engineering-red"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-pure-white/25 text-pure-white transition-colors hover:border-industrial-yellow hover:bg-industrial-yellow hover:text-carbon-black"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <nav aria-label="Mobile" className="px-5 py-6">
-              <ul className="divide-y divide-pure-white/10">
+              <ul className="space-y-1.5">
                 {PRIMARY_NAV.map((item) => {
                   const active = isActive(item.href);
                   return (
@@ -268,30 +253,24 @@ export function Header() {
                         onClick={closeDrawer}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex min-h-13 items-center justify-between py-2 font-display text-2xl font-semibold uppercase tracking-[0.06em] transition-colors",
+                          "flex min-h-12 items-center justify-between rounded-full px-5 font-display text-lg font-semibold transition-colors",
                           active
-                            ? "text-pure-white"
-                            : "text-light-body hover:text-pure-white",
+                            ? "bg-industrial-yellow text-carbon-black"
+                            : "text-light-text hover:bg-pure-white/10 hover:text-pure-white",
                         )}
                       >
                         <span>{item.label}</span>
-                        {active ? (
-                          <span
-                            aria-hidden="true"
-                            className="nav-active-indicator h-2 w-6 bg-engineering-red"
-                          />
-                        ) : null}
                       </Link>
                     </li>
                   );
                 })}
               </ul>
 
-              <div className="mt-6">
+              <div className="mt-6 pt-4 border-t border-pure-white/10">
                 <Link
                   href="/contact"
                   onClick={closeDrawer}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-engineering-red px-5 text-xs font-semibold uppercase tracking-[0.12em] text-pure-white transition-colors hover:bg-engineering-red-hover"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-industrial-yellow px-5 text-sm font-semibold text-carbon-black transition-colors hover:bg-industrial-yellow-hover"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Enquire Now</span>
@@ -299,11 +278,11 @@ export function Header() {
               </div>
             </nav>
 
-            <div className="space-y-3 border-t border-pure-white/15 bg-midnight-black/60 px-5 py-5 text-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-light-body">
+            <div className="space-y-2.5 border-t border-pure-white/10 bg-deep-charcoal px-6 py-5 text-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-industrial-yellow">
                 Direct Contact
               </p>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 {COMPANY.phones.map((phone) => (
                   <a
                     key={phone.href}
@@ -315,7 +294,7 @@ export function Header() {
                 ))}
                 <a
                   href={COMPANY.email.href}
-                  className="break-all text-light-body hover:text-pure-white hover:underline"
+                  className="break-all text-light-text hover:text-pure-white hover:underline"
                 >
                   {COMPANY.email.address}
                 </a>

@@ -17,11 +17,11 @@ export default function GalleryPage() {
       <PageIntro
         breadcrumbLabel="Gallery"
         eyebrow="Media Archive"
-        title="Tooling & Machining Gallery"
+        title="Tooling and machining gallery"
         description="Filter representative visuals by category and open any image in the accessible full-screen viewer. All images shown are representative visuals awaiting verified ALFA Engineering photographs."
       />
 
-      <Section surface="grey">
+      <Section surface="off-white">
         <Container>
           <GalleryClient />
         </Container>

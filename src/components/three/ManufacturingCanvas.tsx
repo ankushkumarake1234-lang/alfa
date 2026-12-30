@@ -200,63 +200,63 @@ export default function ManufacturingCanvas({
         onCreated={handleCreated}
         className="h-full w-full touch-pan-y cursor-grab active:cursor-grabbing"
       >
-        <color attach="background" args={["#0a101c"]} />
-        <fog attach="fog" args={["#0a101c", 12, 24]} />
+        <color attach="background" args={["#151719"]} />
+        <fog attach="fog" args={["#151719", 13, 26]} />
 
-        {/* Studio metallic lighting rig — zero external HDRI fetch */}
-        <ambientLight intensity={0.32} />
+        {/* Brighter studio lighting rig for clear metallic geometry */}
+        <ambientLight intensity={0.48} />
         <directionalLight
-          position={[6, 8, 5]}
-          intensity={2.4}
-          color="#eef4ff"
+          position={[6, 8.5, 6]}
+          intensity={2.9}
+          color="#ffffff"
           castShadow={!lowPower}
           shadow-mapSize={[1024, 1024]}
           shadow-bias={-0.0005}
         />
         <directionalLight
-          position={[-6, 4, -5]}
-          intensity={1.1}
-          color="#6da4db"
+          position={[-6, 5, -4]}
+          intensity={1.5}
+          color="#dbe2ea"
         />
         <pointLight
-          position={[4, 1.5, -3.5]}
-          intensity={12}
-          distance={12}
+          position={[4.2, 2.0, -3.2]}
+          intensity={14}
+          distance={14}
           decay={2}
-          color="#d21f2b"
+          color="#f4c430"
         />
 
         <Environment resolution={lowPower ? 128 : 256} frames={1}>
           <Lightformer
             form="rect"
-            intensity={2.6}
+            intensity={3.0}
             position={[0, 6, 2]}
             rotation={[Math.PI / 2, 0, 0]}
-            scale={[10, 4, 1]}
-            color="#d8e6f5"
+            scale={[11, 5, 1]}
+            color="#f5f7fa"
           />
           <Lightformer
             form="rect"
-            intensity={1.9}
-            position={[-6, 2, 2]}
+            intensity={2.2}
+            position={[-6, 2.5, 2]}
             rotation={[0, Math.PI / 2, 0]}
-            scale={[8, 3, 1]}
-            color="#7ea9d4"
+            scale={[9, 3.5, 1]}
+            color="#e2e8f0"
           />
           <Lightformer
             form="rect"
-            intensity={2.1}
+            intensity={2.4}
             position={[6, 2, -2]}
             rotation={[0, -Math.PI / 2, 0]}
-            scale={[8, 2.5, 1]}
+            scale={[8, 3, 1]}
             color="#ffffff"
           />
           <Lightformer
             form="ring"
-            intensity={0.9}
-            position={[0, 2, -6]}
+            intensity={1.2}
+            position={[0, 2.2, -6]}
             scale={4}
-            color="#d21f2b"
+            color="#f4c430"
           />
         </Environment>
 
@@ -283,7 +283,7 @@ export default function ManufacturingCanvas({
         ) : null}
 
         <gridHelper
-          args={[12, 16, "#24476b", "#142235"]}
+          args={[12, 16, "#4d535c", "#2a2f36"]}
           position={[0, -1.64, 0]}
         />
 

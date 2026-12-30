@@ -279,7 +279,7 @@ export function QuoteRequestForm() {
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Validate Quotation Request</span>
         </Button>
-        <p className="text-xs text-dark-body">
+        <p className="text-xs text-secondary-text">
           Frontend validation only — nothing is sent or stored.
         </p>
       </div>

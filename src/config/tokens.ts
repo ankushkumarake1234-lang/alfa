@@ -1,55 +1,25 @@
 export const DESIGN_TOKENS = {
   colors: {
-    industrialNavy: "#10263D",
-    midnightBlack: "#0A101C",
-    deepSteelBlue: "#1B3045",
-    metallicGrey: "#F0F3F6",
+    industrialYellow: "#F4C430",
+    carbonBlack: "#151719",
+    deepCharcoal: "#202327",
+    offWhite: "#F7F7F2",
+    steelGrey: "#E8EAED",
     pureWhite: "#FFFFFF",
-    engineeringRed: "#D21F2B",
-    darkHeading: "#10263D",
-    lightBody: "#C5CBD3",
-    darkBody: "#526071",
+    primaryText: "#151719",
+    secondaryText: "#555B62",
+    border: "#D9DDE2",
     whatsappGreen: "#25D366",
   },
+  radii: {
+    pill: "9999px",
+    media: "24px",
+    card: "20px",
+    info: "16px",
+    input: "12px",
+  },
   fonts: {
-    display: "var(--font-barlow-condensed)",
+    display: "var(--font-sora)",
     body: "var(--font-inter)",
   },
-  layout: {
-    maxContainerWidth: "80rem",
-    headerHeight: "4.75rem",
-  },
 } as const;
-
-export const COLOR_SWATCHES = [
-  {
-    name: "Industrial Navy",
-    hex: DESIGN_TOKENS.colors.industrialNavy,
-    token: "--color-industrial-navy",
-    role: "Navbar, footer & primary dark heading text",
-  },
-  {
-    name: "Midnight Black",
-    hex: DESIGN_TOKENS.colors.midnightBlack,
-    token: "--color-midnight-black",
-    role: "Hero & 3D Manufacturing Journey canvas",
-  },
-  {
-    name: "Deep Steel Blue",
-    hex: DESIGN_TOKENS.colors.deepSteelBlue,
-    token: "--color-deep-steel",
-    role: "Infrastructure band & elevated dark surfaces",
-  },
-  {
-    name: "Metallic Grey",
-    hex: DESIGN_TOKENS.colors.metallicGrey,
-    token: "--color-metallic-grey",
-    role: "Services, Why Choose Us & Gallery band backgrounds",
-  },
-  {
-    name: "Engineering Red",
-    hex: DESIGN_TOKENS.colors.engineeringRed,
-    token: "--color-engineering-red",
-    role: "CTAs, active indicators & Quote banner",
-  },
-] as const;

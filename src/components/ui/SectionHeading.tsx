@@ -27,9 +27,9 @@ export function SectionHeading({
 
   const sizeClass =
     as === "h1"
-      ? "text-4xl sm:text-5xl lg:text-[3.4rem]"
+      ? "text-[clamp(2.25rem,4.5vw,3.5rem)]"
       : as === "h2"
-        ? "text-3xl sm:text-4xl lg:text-[2.75rem]"
+        ? "text-[clamp(2rem,3.6vw,3.1rem)]"
         : "text-2xl sm:text-3xl";
 
   return (
@@ -45,13 +45,13 @@ export function SectionHeading({
         {eyebrow ? (
           <p
             className={cn(
-              "mb-3 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em]",
-              isDark ? "text-light-body" : "text-dark-body",
+              "mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]",
+              isDark ? "text-industrial-yellow" : "text-carbon-black",
               align === "center" && "justify-center",
             )}
           >
             <span
-              className="inline-block h-[2px] w-7 bg-engineering-red"
+              className="inline-block h-2 w-2 rounded-full bg-industrial-yellow"
               aria-hidden="true"
             />
             <span>{eyebrow}</span>
@@ -60,8 +60,8 @@ export function SectionHeading({
 
         <HeadingTag
           className={cn(
-            "font-display font-bold uppercase leading-[1.02] tracking-[0.015em]",
-            isDark ? "text-pure-white" : "text-dark-heading",
+            "font-display font-bold leading-[1.08] tracking-[-0.02em]",
+            isDark ? "text-pure-white" : "text-primary-text",
             sizeClass,
           )}
         >
@@ -71,8 +71,8 @@ export function SectionHeading({
         {description ? (
           <p
             className={cn(
-              "mt-4 max-w-xl text-base leading-relaxed",
-              isDark ? "text-light-body" : "text-dark-body",
+              "mt-4 max-w-xl text-base leading-relaxed sm:text-[1.0625rem]",
+              isDark ? "text-light-text" : "text-secondary-text",
             )}
           >
             {description}

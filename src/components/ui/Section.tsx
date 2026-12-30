@@ -3,11 +3,11 @@ import { cn } from "@/lib/cn";
 
 export type SectionSurface =
   | "white"
+  | "off-white"
   | "grey"
-  | "navy"
-  | "midnight"
-  | "steel"
-  | "red";
+  | "charcoal"
+  | "black"
+  | "yellow";
 
 export interface SectionProps {
   id?: string;
@@ -19,21 +19,21 @@ export interface SectionProps {
 }
 
 const SURFACE_CLASSES: Record<SectionSurface, string> = {
-  white: "bg-pure-white text-dark-body",
-  grey: "bg-metallic-grey text-dark-body",
-  navy: "bg-industrial-navy text-light-body",
-  midnight: "bg-midnight-black text-light-body",
-  steel: "bg-deep-steel text-light-body",
-  red: "bg-engineering-red text-pure-white",
+  white: "bg-pure-white text-secondary-text",
+  "off-white": "bg-off-white text-secondary-text",
+  grey: "bg-steel-grey text-secondary-text",
+  charcoal: "bg-deep-charcoal text-light-text",
+  black: "bg-carbon-black text-light-text",
+  yellow: "bg-industrial-yellow text-carbon-black",
 };
 
 const BORDER_CLASSES: Record<SectionSurface, string> = {
-  white: "border-b border-border-light",
-  grey: "border-b border-border-light",
-  navy: "border-b border-border-dark",
-  midnight: "border-b border-border-dark",
-  steel: "border-b border-border-dark",
-  red: "border-b border-pure-white/15",
+  white: "border-b border-border-neutral",
+  "off-white": "border-b border-border-neutral",
+  grey: "border-b border-border-neutral",
+  charcoal: "border-b border-border-dark",
+  black: "border-b border-border-dark",
+  yellow: "border-b border-carbon-black/10",
 };
 
 const SPACING_CLASSES: Record<NonNullable<SectionProps["spacing"]>, string> = {
@@ -46,7 +46,7 @@ export function Section({
   id,
   children,
   className,
-  surface = "white",
+  surface = "off-white",
   spacing = "default",
   bordered = false,
 }: SectionProps) {

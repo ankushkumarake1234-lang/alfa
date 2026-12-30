@@ -9,26 +9,25 @@ export function CompanyIntroSection() {
   return (
     <section
       id="about-intro"
-      className="relative border-b border-border-light bg-pure-white py-20 sm:py-24 lg:py-28"
+      className="relative border-b border-border-neutral bg-off-white py-20 sm:py-24 lg:py-28"
     >
       <Container>
         <ScrollReveal>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Editorial Copy */}
             <div className="lg:col-span-6">
-              <p className="mb-3.5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-dark-body">
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-carbon-black">
                 <span
-                  className="inline-block h-[2px] w-8 bg-engineering-red"
+                  className="inline-block h-2 w-2 rounded-full bg-industrial-yellow"
                   aria-hidden="true"
                 />
                 <span>About {COMPANY.name}</span>
               </p>
 
-              <h2 className="font-display text-3xl font-bold uppercase leading-[1.0] tracking-[0.015em] text-dark-heading sm:text-4xl lg:text-[2.85rem]">
-                Focused Tooling Craftsmanship in Bhosari, Pune
+              <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-primary-text">
+                Focused tooling craftsmanship in Bhosari, Pune
               </h2>
 
-              <div className="mt-6 space-y-4 border-l-2 border-engineering-red/80 pl-5 text-base leading-relaxed text-dark-body">
+              <div className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-secondary-text sm:text-[1.0625rem]">
                 <p>
                   {COMPANY.name} operates from Anand Nagar, Shantinagar in the
                   Bhosari industrial belt of Pune, supporting manufacturing needs
@@ -43,39 +42,38 @@ export function CompanyIntroSection() {
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-border-light pt-6">
+              <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-border-neutral pt-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-dark-body">
-                    Location
+                  <p className="text-xs font-medium text-secondary-text">
+                    Workshop base
                   </p>
-                  <p className="mt-0.5 font-display text-xl font-bold uppercase tracking-[0.03em] text-dark-heading">
+                  <p className="mt-0.5 font-display text-lg font-semibold text-primary-text">
                     {COMPANY.locationShort}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-dark-body">
-                    Direct Phone
+                  <p className="text-xs font-medium text-secondary-text">
+                    Direct phone
                   </p>
                   <a
                     href={COMPANY.phones[0]?.href}
-                    className="mt-0.5 block font-display text-xl font-bold tracking-[0.03em] text-dark-heading hover:text-engineering-red hover:underline"
+                    className="mt-0.5 block font-display text-lg font-semibold text-primary-text underline-offset-4 hover:underline"
                   >
                     {COMPANY.phones[0]?.display}
                   </a>
                 </div>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-dark-heading transition-colors hover:text-engineering-red lg:ml-auto"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-carbon-black px-5 py-2.5 text-sm font-semibold text-industrial-yellow transition-colors hover:bg-deep-charcoal lg:ml-auto"
                 >
-                  <span>Company Profile</span>
-                  <ArrowUpRight className="h-4 w-4 text-engineering-red" aria-hidden="true" />
+                  <span>Company profile</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            {/* Workshop Visual */}
             <figure className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-border-light bg-metallic-grey shadow-[0_14px_34px_rgba(16,38,61,0.1)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-border-neutral bg-steel-grey shadow-[0_16px_38px_rgba(21,23,25,0.08)]">
                 <Image
                   src="/images/gallery/workshop-editorial.jpg"
                   alt="Modern industrial tool room interior with CNC machining centers and steel plates"
@@ -84,11 +82,9 @@ export function CompanyIntroSection() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-dark-body">
-                <span>Tool room &amp; precision machining environment</span>
-                <span className="font-mono text-[11px]">
-                  Representative visual · actual photo pending
-                </span>
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary-text">
+                <span>Tool room and precision machining environment</span>
+                <span>Representative visual · actual photo pending</span>
               </figcaption>
             </figure>
           </div>

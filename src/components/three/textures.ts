@@ -77,7 +77,7 @@ function createBlueprintCanvas(size: number): HTMLCanvasElement {
   }
 
   // Major crosshair grid
-  ctx.strokeStyle = "rgba(125, 195, 255, 0.48)";
+  ctx.strokeStyle = "rgba(244, 196, 48, 0.52)";
   ctx.lineWidth = 2;
   const major = size / 4;
   for (let i = 0; i <= 4; i += 1) {
@@ -104,7 +104,7 @@ function createBlueprintCanvas(size: number): HTMLCanvasElement {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.strokeStyle = "rgba(210, 31, 43, 0.88)";
+  ctx.strokeStyle = "rgba(244, 196, 48, 0.92)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(cx - 26, cy);

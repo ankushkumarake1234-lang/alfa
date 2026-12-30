@@ -1,62 +1,60 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core ALFA Engineering Industrial Colour System */
-  --color-industrial-navy: #10263d;
-  --color-midnight-black: #0a101c;
-  --color-deep-steel: #1b3045;
-  --color-metallic-grey: #f0f3f6;
+  /* ALFA Engineering — Industrial Yellow & Carbon Black System */
+  --color-industrial-yellow: #f4c430;
+  --color-industrial-yellow-hover: #e2b21c;
+  --color-carbon-black: #151719;
+  --color-deep-charcoal: #202327;
+  --color-off-white: #f7f7f2;
+  --color-steel-grey: #e8eaed;
   --color-pure-white: #ffffff;
-  --color-engineering-red: #d21f2b;
-  --color-dark-heading: #10263d;
-  --color-light-body: #c5cbd3;
-  --color-dark-body: #526071;
-
-  /* Derived Interactive & Contrast-Safe Tokens */
-  --color-engineering-red-hover: #b31924;
-  --color-red-on-dark: #ff8a8e;
-  --color-border-light: #d7dee6;
-  --color-border-dark: rgba(197, 203, 211, 0.18);
+  --color-primary-text: #151719;
+  --color-secondary-text: #555b62;
+  --color-light-text: #d1d5db;
+  --color-border-neutral: #d9dde2;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1fb85a;
+  --color-error: #c62828;
 
-  /* Legacy aliases mapped to new exact system tokens */
-  --color-midnight-navy: #0a101c;
-  --color-industrial-red: #d21f2b;
-  --color-metallic-silver: #c5cbd3;
-  --color-deep-blue: #1b3045;
-  --color-white: #ffffff;
-  --color-navy-elevated: #10263d;
-  --color-navy-panel: #1b3045;
-  --color-blue-border: #2a4663;
-  --color-red-hover: #b31924;
-  --color-red-text: #ff8a8e;
+  /* Compatibility aliases routed strictly to the new palette */
+  --color-dark-heading: #151719;
+  --color-dark-body: #555b62;
+  --color-light-body: #d1d5db;
+  --color-border-light: #d9dde2;
+  --color-industrial-navy: #151719;
+  --color-midnight-black: #151719;
+  --color-deep-steel: #202327;
+  --color-metallic-grey: #e8eaed;
+  --color-engineering-red: #f4c430;
+  --color-red-on-dark: #f4c430;
 
   /* Typography */
-  --font-display: var(--font-barlow-condensed), "Barlow Condensed", Arial, sans-serif;
+  --font-display: var(--font-sora), "Sora", Arial, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Unified Border Radius System */
-  --radius-none: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  /* Standardized Rounded Component System */
+  --radius-pill: 9999px;
+  --radius-media: 24px;
+  --radius-card: 20px;
+  --radius-info: 16px;
+  --radius-input: 12px;
 }
 
 :root {
   color-scheme: light;
-  --header-height: 4.75rem;
+  --header-offset: 6.25rem;
   --drawer-backdrop: 0;
-  --surface-grid-dark: rgba(197, 203, 211, 0.06);
-  --surface-grid-dark-strong: rgba(197, 203, 211, 0.12);
-  --surface-grid-light: rgba(16, 38, 61, 0.05);
+  --surface-grid-dark: rgba(255, 255, 255, 0.045);
+  --surface-grid-light: rgba(21, 23, 25, 0.04);
 }
 
 html {
-  background-color: var(--color-industrial-navy);
-  color: var(--color-dark-heading);
+  background-color: var(--color-carbon-black);
+  color: var(--color-primary-text);
   font-family: var(--font-sans);
-  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  scroll-padding-top: var(--header-offset);
   overflow-x: clip;
 }
 
@@ -68,26 +66,19 @@ html {
 
 body {
   min-height: 100svh;
-  background-color: var(--color-pure-white);
-  color: var(--color-dark-body);
+  background-color: var(--color-off-white);
+  color: var(--color-secondary-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
-/* Precision engineering grid patterns */
+/* Restrained architectural grid textures */
 .bg-machined-grid {
   background-image:
     linear-gradient(to right, var(--surface-grid-dark) 1px, transparent 1px),
     linear-gradient(to bottom, var(--surface-grid-dark) 1px, transparent 1px);
   background-size: 48px 48px;
-}
-
-.bg-machined-grid-dense {
-  background-image:
-    linear-gradient(to right, var(--surface-grid-dark-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--surface-grid-dark-strong) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 .bg-blueprint-light {
@@ -97,7 +88,7 @@ body {
   background-size: 40px 40px;
 }
 
-/* Typography helpers */
+/* Typography defaults */
 .font-display {
   font-family: var(--font-display);
 }
@@ -114,14 +105,14 @@ p {
   text-wrap: pretty;
 }
 
-/* High-contrast keyboard focus ring */
+/* Accessible focus rings */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-industrial-navy);
+  outline: 2px solid var(--color-carbon-black);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--color-engineering-red);
+  box-shadow: 0 0 0 4px var(--color-industrial-yellow);
 }
 
-:where(.bg-midnight-black, .bg-industrial-navy, .bg-deep-steel, .bg-engineering-red)
+:where(.bg-carbon-black, .bg-deep-charcoal)
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline-color: var(--color-pure-white);
 }
@@ -146,50 +137,48 @@ p {
   inset-inline-start: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-engineering-red);
-  color: var(--color-pure-white);
+  border-radius: 9999px;
+  background-color: var(--color-carbon-black);
+  color: var(--color-industrial-yellow);
   font-weight: 600;
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 1px solid var(--color-pure-white);
-  border-radius: var(--radius-xs);
+  border: 2px solid var(--color-industrial-yellow);
 }
 
-/* Light-surface accessible form controls */
+/* Accessible form controls (12px rounded system) */
 .form-control {
   width: 100%;
   min-height: 48px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 1rem;
   font: inherit;
   font-size: max(1rem, 1em);
   line-height: 1.5;
-  color: var(--color-dark-heading);
+  color: var(--color-primary-text);
   background-color: var(--color-pure-white);
-  border: 1px solid #c3cdd8;
-  border-radius: var(--radius-sm);
+  border: 1px solid #c9cfd6;
+  border-radius: 12px;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .form-control::placeholder {
-  color: #6b7888;
+  color: #6f7680;
 }
 
 .form-control:hover {
-  border-color: #8c9aab;
+  border-color: #9aa2ac;
 }
 
 .form-control:focus {
-  border-color: var(--color-industrial-navy);
+  border-color: var(--color-carbon-black);
 }
 
 .form-control:is(:user-invalid, .user-invalid-fallback) {
-  border-color: var(--color-engineering-red);
-  background-color: #fff5f5;
+  border-color: var(--color-error);
+  background-color: #fff6f6;
 }
 
 .form-control:is(:user-valid, .user-valid-fallback) {
-  border-color: #1f6f52;
+  border-color: #216e4e;
 }
 
 @media (pointer: coarse) {
@@ -200,7 +189,7 @@ p {
 
 /* Native mobile navigation drawer (<dialog> + scroll snap) */
 .nav-drawer {
-  --drawer-width: min(22rem, 84dvw, 100dvw - 1.5rem);
+  --drawer-width: min(22rem, 86dvw, 100dvw - 1.5rem);
   inset: 0;
   width: auto;
   height: auto;
@@ -214,8 +203,8 @@ p {
 }
 
 .nav-drawer::backdrop {
-  background: #060b14;
-  opacity: calc(var(--drawer-backdrop) * 0.72);
+  background: #0d0f11;
+  opacity: calc(var(--drawer-backdrop) * 0.68);
 }
 
 .nav-drawer-scroller {
@@ -246,8 +235,8 @@ p {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100svh;
-  background-color: var(--color-industrial-navy);
-  border-inline-start: 1px solid rgba(197, 203, 211, 0.22);
+  background-color: var(--color-carbon-black);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--color-pure-white);
   overflow-y: auto;
   scroll-snap-align: end;

@@ -5,7 +5,7 @@ import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col overflow-x-clip">
       <a href="#main-content" className="skip-link visually-hidden">
         Skip to main content
       </a>

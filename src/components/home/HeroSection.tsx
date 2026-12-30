@@ -41,7 +41,7 @@ export function HeroSection() {
 
       if (bgRef.current) {
         gsap.to(bgRef.current, {
-          yPercent: 10,
+          yPercent: 9,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -60,9 +60,9 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative flex min-h-[min(86svh,780px)] items-end overflow-hidden bg-midnight-black lg:items-center"
+      className="relative flex min-h-[min(92svh,820px)] items-end overflow-hidden bg-carbon-black pt-24 lg:items-center"
     >
-      {/* Realistic CNC machining photography — clearly visible on the right */}
+      {/* Brightened realistic CNC machining visual */}
       <div
         ref={bgRef}
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
@@ -74,52 +74,51 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_center] lg:object-[76%_center]"
+          className="object-cover object-[74%_center] brightness-[1.12] contrast-[1.04] lg:object-[78%_center]"
         />
       </div>
 
-      {/* Balanced directional gradient (keeps machinery crisp and legible) */}
+      {/* Directional gradient keeps machinery bright and crisp on the right */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-midnight-black/95 via-midnight-black/72 to-midnight-black/15"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-carbon-black/92 via-carbon-black/68 to-carbon-black/10"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-midnight-black/80 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 bg-gradient-to-t from-carbon-black/75 to-transparent"
       />
 
-      {/* Foreground Content — refined headline scale (~18% smaller) */}
-      <Container className="relative z-10 py-18 sm:py-22 lg:py-24">
+      {/* Foreground Content — crisp Sora heading with yellow "Precision" highlight */}
+      <Container className="relative z-10 py-14 sm:py-20 lg:py-22">
         <div ref={contentRef} className="max-w-2xl">
           <p
             data-hero-reveal
-            className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-light-body"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-pure-white/20 bg-carbon-black/55 px-4 py-1.5 text-xs font-medium text-pure-white backdrop-blur-xs"
           >
             <span
-              className="inline-block h-[2px] w-9 bg-engineering-red"
+              className="h-2 w-2 rounded-full bg-industrial-yellow"
               aria-hidden="true"
             />
-            <span>
-              {COMPANY.name} · {COMPANY.locationShort}
-            </span>
+            <span>{COMPANY.locationShort}</span>
           </p>
 
           <h1
             data-hero-reveal
-            className="font-display text-[clamp(2.55rem,5.2vw,4.75rem)] font-bold uppercase leading-[0.95] tracking-[0.015em] text-pure-white"
+            className="font-display text-[clamp(2.35rem,5vw,4.6rem)] font-bold leading-[1.06] tracking-[-0.03em] text-pure-white break-words"
           >
-            Engineered for Precision.
+            Engineered for{" "}
+            <span className="text-industrial-yellow">Precision</span>.
             <br />
-            <span className="text-light-body">Built for Performance.</span>
+            Built for Performance.
           </h1>
 
           <p
             data-hero-reveal
-            className="mt-5 max-w-xl text-base leading-relaxed text-light-body sm:text-[1.0625rem]"
+            className="mt-6 max-w-xl text-base leading-relaxed text-light-text sm:text-[1.0625rem]"
           >
             {COMPANY.name} delivers press tools, plastic moulds, jigs &amp;
             fixtures, standard die sets, mould bases, jig boring, precision tool
-            room work, and CNC wire cut jobs from Bhosari, Pune.
+            room work, and CNC wire cut jobs.
           </p>
 
           <div
@@ -137,9 +136,9 @@ export function HeroSection() {
         </div>
       </Container>
 
-      {/* Subtle bottom datum bar */}
-      <div className="absolute inset-x-0 bottom-0 z-10 border-t border-pure-white/12 bg-midnight-black/60 backdrop-blur-[2px]">
-        <Container className="flex h-11 items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-light-body">
+      {/* Restrained bottom cue */}
+      <div className="absolute inset-x-0 bottom-0 z-10 border-t border-pure-white/10 bg-carbon-black/50 backdrop-blur-[2px]">
+        <Container className="flex h-11 items-center justify-between text-xs text-light-text">
           <span className="truncate">
             Bhosari, Pune – 411026
             <span className="hidden sm:inline">
@@ -149,7 +148,7 @@ export function HeroSection() {
           </span>
           <a
             href="#about-intro"
-            className="inline-flex shrink-0 items-center gap-1.5 text-pure-white transition-colors hover:text-light-body"
+            className="inline-flex shrink-0 items-center gap-1.5 font-medium text-pure-white transition-colors hover:text-industrial-yellow"
           >
             <span>Scroll</span>
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import { COMPANY } from "@/config/company";
 import { SITE_URL } from "@/config/seo";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { SiteShell } from "@/components/layout/SiteShell";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
+const sora = Sora({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-barlow-condensed",
+  variable: "--font-sora",
   display: "swap",
 });
 
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10263D",
+  themeColor: "#151719",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -66,10 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${barlowCondensed.variable} ${inter.variable}`}
-    >
+    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
       <body className="font-sans antialiased">
         <SmoothScrollProvider>
           <SiteShell>{children}</SiteShell>

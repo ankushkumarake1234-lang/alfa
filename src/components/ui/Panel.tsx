@@ -6,7 +6,6 @@ export interface PanelProps {
   className?: string;
   tone?: "light" | "dark";
   accent?: boolean;
-  corners?: boolean;
 }
 
 export function Panel({
@@ -14,51 +13,18 @@ export function Panel({
   className,
   tone = "light",
   accent = false,
-  corners = false,
 }: PanelProps) {
   return (
     <div
       className={cn(
-        "relative rounded-[4px] border p-6 sm:p-7",
+        "relative rounded-[16px] border p-6 sm:p-7",
         tone === "light"
-          ? "border-border-light bg-pure-white text-dark-body shadow-[0_8px_24px_rgba(16,38,61,0.06)]"
-          : "border-border-dark bg-midnight-black/60 text-light-body",
-        accent && "border-t-2 border-t-engineering-red",
+          ? "border-border-neutral bg-pure-white text-secondary-text shadow-[0_6px_20px_rgba(21,23,25,0.04)]"
+          : "border-border-dark bg-carbon-black/70 text-light-text",
+        accent && "border-t-4 border-t-industrial-yellow",
         className,
       )}
     >
-      {corners ? (
-        <>
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute -top-px -left-px h-2.5 w-2.5 border-t border-l",
-              tone === "light" ? "border-industrial-navy/40" : "border-light-body/60",
-            )}
-          />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute -top-px -right-px h-2.5 w-2.5 border-t border-r",
-              tone === "light" ? "border-industrial-navy/40" : "border-light-body/60",
-            )}
-          />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l",
-              tone === "light" ? "border-industrial-navy/40" : "border-light-body/60",
-            )}
-          />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r",
-              tone === "light" ? "border-industrial-navy/40" : "border-light-body/60",
-            )}
-          />
-        </>
-      ) : null}
       {children}
     </div>
   );

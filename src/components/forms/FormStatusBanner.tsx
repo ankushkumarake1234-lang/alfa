@@ -10,20 +10,20 @@ export interface FormStatusBannerProps {
 
 const TONE_STYLES = {
   info: {
-    container: "border-industrial-navy/25 bg-metallic-grey text-dark-heading",
-    iconColor: "text-industrial-navy",
-    descColor: "text-dark-body",
+    container: "border-border-neutral bg-pure-white text-primary-text",
+    iconColor: "text-carbon-black",
+    descColor: "text-secondary-text",
     Icon: Info,
   },
   success: {
-    container: "border-[#1f6f52]/35 bg-[#eef7f3] text-[#114231]",
-    iconColor: "text-[#1f6f52]",
+    container: "border-[#216e4e]/35 bg-[#eef7f3] text-[#114231]",
+    iconColor: "text-[#216e4e]",
     descColor: "text-[#285b47]",
     Icon: CheckCircle2,
   },
   error: {
-    container: "border-engineering-red/40 bg-[#fff5f5] text-[#8c131c]",
-    iconColor: "text-engineering-red",
+    container: "border-error/40 bg-[#fff5f5] text-[#8c131c]",
+    iconColor: "text-error",
     descColor: "text-[#6d1f26]",
     Icon: AlertCircle,
   },
@@ -42,7 +42,7 @@ export function FormStatusBanner({
       role={tone === "error" ? "alert" : "status"}
       aria-live={tone === "error" ? "assertive" : "polite"}
       className={cn(
-        "flex items-start gap-3 rounded-[4px] border px-4 py-3.5 text-sm",
+        "flex items-start gap-3 rounded-[12px] border px-4 py-3.5 text-sm",
         container,
         className,
       )}

@@ -42,7 +42,7 @@ export function SelectField({
           <option
             key={opt.value}
             value={opt.value}
-            className="bg-pure-white text-dark-heading"
+            className="bg-pure-white text-primary-text"
           >
             {opt.label}
           </option>
@@ -50,7 +50,7 @@ export function SelectField({
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-dark-body"
+        className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-secondary-text"
       />
     </div>
   );

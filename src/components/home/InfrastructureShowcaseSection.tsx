@@ -10,21 +10,21 @@ export function InfrastructureShowcaseSection() {
   return (
     <section
       id="infrastructure"
-      className="relative border-b border-pure-white/10 bg-deep-steel bg-machined-grid py-20 text-light-body sm:py-24 lg:py-28"
+      className="relative border-b border-border-neutral bg-off-white py-20 sm:py-24 lg:py-28"
     >
       <Container>
         <SectionHeading
           eyebrow="Infrastructure"
-          title="Machinery & Facility Directory"
-          description="No machine brands, table sizes, or capacities are assumed. These slots mark where verified ALFA Engineering shop-floor photos and equipment records will appear."
-          tone="dark"
+          title="Machinery and facility directory"
+          description="No machine brands, table sizes, or capacities are assumed. These slots reserve space for verified ALFA Engineering shop-floor photos and equipment records."
+          tone="light"
           action={
             <Link
               href="/infrastructure"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-pure-white transition-colors hover:text-light-body"
+              className="inline-flex items-center gap-2 rounded-full border border-carbon-black/25 bg-pure-white px-5 py-2.5 text-sm font-semibold text-carbon-black transition-colors hover:border-carbon-black hover:bg-carbon-black hover:text-pure-white"
             >
-              <span>View Infrastructure</span>
-              <ArrowRight className="h-4 w-4 text-engineering-red" aria-hidden="true" />
+              <span>View infrastructure</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           }
         />
@@ -33,64 +33,66 @@ export function InfrastructureShowcaseSection() {
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <MediaPlaceholder
-                tone="dark"
+                tone="light"
                 kind="photo"
                 aspect="16/9"
-                label="Primary Shop Floor Photograph"
+                label="Primary shop floor photograph"
                 expectedPath="/images/infrastructure/shop-floor.jpg"
-                description="Placeholder reserved for authentic wide-angle ALFA Engineering workshop photography."
+                description="Reserved for authentic wide-angle ALFA Engineering workshop photography."
               />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
               <MediaPlaceholder
-                tone="dark"
+                tone="light"
                 kind="photo"
                 aspect="16/9"
-                label="Machine Bay Photograph"
+                label="Machine bay photograph"
                 expectedPath="/images/infrastructure/tool-room.jpg"
-                description="Placeholder for verified CNC wire cut, jig boring, and tool room machines."
+                description="Reserved for verified CNC wire cut, jig boring, and tool room machines."
               />
               <MediaPlaceholder
-                tone="dark"
+                tone="light"
                 kind="video"
                 aspect="16/9"
-                label="Facility Walkthrough Loop"
+                label="Facility walkthrough loop"
                 expectedPath="/videos/infrastructure-overview.mp4"
                 description="Optional short muted shop-floor video placeholder."
               />
             </div>
           </div>
 
-          <div className="mt-10 overflow-x-auto rounded-[4px] border border-pure-white/15 bg-industrial-navy">
+          <div className="mt-10 overflow-x-auto rounded-[16px] border border-border-neutral bg-pure-white shadow-[0_6px_20px_rgba(21,23,25,0.04)]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">
                 Infrastructure placeholder slots awaiting verified ALFA Engineering specifications
               </caption>
               <thead>
-                <tr className="border-b border-pure-white/15 text-[11px] font-semibold uppercase tracking-[0.15em] text-light-body">
+                <tr className="border-b border-border-neutral bg-steel-grey text-xs font-semibold text-primary-text">
                   <th scope="col" className="px-6 py-4">
-                    Facility Section
+                    Facility section
                   </th>
                   <th scope="col" className="px-6 py-4">
-                    Documentation Status
+                    Documentation status
                   </th>
                   <th scope="col" className="px-6 py-4">
-                    Expected Media Asset
+                    Expected media asset
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-pure-white/10">
+              <tbody className="divide-y divide-border-neutral">
                 {INFRASTRUCTURE_SLOTS.map((slot) => (
                   <tr key={slot.id}>
                     <th
                       scope="row"
-                      className="px-6 py-4 font-display text-lg font-semibold uppercase tracking-[0.03em] text-pure-white"
+                      className="px-6 py-4 font-display text-base font-semibold text-primary-text"
                     >
                       {slot.category}
                     </th>
-                    <td className="px-6 py-4 text-light-body">{slot.status}</td>
-                    <td className="px-6 py-4 font-mono text-xs text-light-body">
+                    <td className="px-6 py-4 text-secondary-text">
+                      {slot.status}
+                    </td>
+                    <td className="px-6 py-4 font-mono text-xs text-secondary-text">
                       {slot.expectedMedia}
                     </td>
                   </tr>

@@ -22,9 +22,9 @@ import { cn } from "@/lib/cn";
 const ManufacturingCanvas = dynamic(() => import("./ManufacturingCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-midnight-navy bg-machined-grid-dense">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-metallic-silver">
-        Initializing 3D Scene…
+    <div className="flex h-full w-full items-center justify-center bg-carbon-black">
+      <p className="text-xs font-medium text-light-text">
+        Loading 3D scene…
       </p>
     </div>
   ),
@@ -59,23 +59,23 @@ interface StaticFallbackProps {
 
 function StaticFallback({ stageNumber, stageTitle, reason }: StaticFallbackProps) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-midnight-navy">
+    <div className="relative h-full w-full overflow-hidden bg-carbon-black">
       <Image
         src="/images/services/press-tools.jpg"
         alt="Static fallback visual of an illustrative press tool assembly"
         fill
         sizes="(min-width: 1024px) 46vw, 100vw"
-        className="object-cover opacity-80"
+        className="object-cover opacity-85"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-midnight-navy via-midnight-navy/35 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-carbon-black via-carbon-black/30 to-transparent"
       />
-      <div className="absolute right-4 bottom-4 left-4 space-y-1">
-        <p className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-white">
+      <div className="absolute right-5 bottom-5 left-5 space-y-1">
+        <p className="font-display text-xl font-bold text-pure-white">
           {stageNumber} · {stageTitle}
         </p>
-        <p className="text-xs text-metallic-silver">
+        <p className="text-xs text-light-text">
           {reason ?? "Static illustrative press tool preview"}
         </p>
       </div>
@@ -117,7 +117,7 @@ export function ManufacturingJourney3D({
   const [resetSignal, setResetSignal] = useState(0);
   const [zoomSignal, setZoomSignal] = useState({ id: 0, delta: 0 });
 
-  // Derive stage-scoped overrides so switching stages resets cleanly without effects
+  // Derive stage-scoped overrides cleanly without effects
   const explodedOverride =
     overrideState?.stage === activeStageIndex ? overrideState.value : null;
   const showHotspots =
@@ -131,7 +131,6 @@ export function ManufacturingJourney3D({
     setHotspotSelection({ stage: activeStageIndex, spot });
   };
 
-  // Lazy-mount Three.js only when user scrolls near this section
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -190,24 +189,22 @@ export function ManufacturingJourney3D({
   );
 
   return (
-    <div ref={containerRef} className="w-full space-y-3">
-      {/* Interactive 3D Viewport */}
+    <div ref={containerRef} className="w-full space-y-3.5">
+      {/* 24px Rounded Interactive 3D Container */}
       <div
         role="region"
         aria-label="Interactive 3D illustrative press tool manufacturing sequence"
-        className="relative aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-pure-white/18 bg-midnight-black sm:aspect-[16/10]"
+        className="relative aspect-[16/11] w-full overflow-hidden rounded-[24px] border border-pure-white/15 bg-carbon-black shadow-[0_18px_42px_rgba(0,0,0,0.35)] sm:aspect-[16/10]"
       >
-        {/* Top status bar */}
-        <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex items-center justify-between gap-2">
-          <span className="rounded-[2px] border border-pure-white/25 bg-midnight-black/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-pure-white backdrop-blur-xs">
-            Illustrative 3D Model
+        <div className="pointer-events-none absolute top-4 right-4 left-4 z-20 flex items-center justify-between gap-2">
+          <span className="rounded-full bg-carbon-black/80 px-3 py-1 text-[11px] font-medium text-pure-white backdrop-blur-xs">
+            Illustrative 3D model
           </span>
-          <span className="hidden rounded-[2px] border border-pure-white/18 bg-midnight-black/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-light-body sm:inline">
-            Drag to rotate 360°
+          <span className="hidden rounded-full bg-carbon-black/75 px-3 py-1 text-[11px] text-light-text sm:inline">
+            Drag to rotate
           </span>
         </div>
 
-        {/* Canvas or Static Fallback */}
         {webglAvailable === false ? (
           fallback
         ) : shouldMountCanvas ? (
@@ -228,19 +225,18 @@ export function ManufacturingJourney3D({
           fallback
         )}
 
-        {/* Active Hotspot Info Callout */}
         {activeHotspot ? (
           <div
             role="status"
             aria-live="polite"
-            className="absolute right-3 bottom-3 left-3 z-20 border border-metallic-silver/35 bg-midnight-navy/95 p-3.5 text-left backdrop-blur-sm sm:max-w-sm"
+            className="absolute right-4 bottom-4 left-4 z-20 rounded-[16px] border border-industrial-yellow/45 bg-carbon-black/95 p-4 text-left backdrop-blur-sm sm:max-w-sm"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-red-text">
+                <p className="text-[11px] font-semibold text-industrial-yellow">
                   Component {activeHotspot.label}
                 </p>
-                <p className="font-display text-lg font-bold uppercase tracking-[0.04em] text-white">
+                <p className="font-display text-lg font-semibold text-pure-white">
                   {activeHotspot.title}
                 </p>
               </div>
@@ -248,23 +244,23 @@ export function ManufacturingJourney3D({
                 type="button"
                 onClick={() => setActiveHotspot(null)}
                 aria-label="Close component detail"
-                className="flex h-7 w-7 items-center justify-center border border-metallic-silver/25 text-metallic-silver hover:border-white hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-pure-white/25 text-light-text hover:border-industrial-yellow hover:text-pure-white"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-metallic-silver">
+            <p className="mt-1.5 text-xs leading-relaxed text-light-text">
               {activeHotspot.description}
             </p>
           </div>
         ) : null}
       </div>
 
-      {/* Control Toolbar — keeps mouse wheel page-scrolling completely untrapped */}
+      {/* Contemporary Pill Controls */}
       <div
         role="toolbar"
         aria-label="3D model controls"
-        className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-pure-white/15 bg-industrial-navy px-2.5 py-2"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-full border border-pure-white/12 bg-carbon-black px-3 py-2"
       >
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -272,10 +268,10 @@ export function ManufacturingJourney3D({
             onClick={toggleExplode}
             aria-pressed={isExploded}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 border px-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
+              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors",
               isExploded
-                ? "border-industrial-red bg-industrial-red text-white"
-                : "border-metallic-silver/30 text-metallic-silver hover:border-white hover:text-white",
+                ? "bg-industrial-yellow text-carbon-black"
+                : "bg-pure-white/10 text-pure-white hover:bg-pure-white/20",
             )}
           >
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -291,10 +287,10 @@ export function ManufacturingJourney3D({
             }}
             aria-pressed={showHotspots}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 border px-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
+              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors",
               showHotspots
-                ? "border-white bg-deep-blue text-white"
-                : "border-metallic-silver/30 text-metallic-silver hover:border-white hover:text-white",
+                ? "bg-industrial-yellow text-carbon-black"
+                : "bg-pure-white/10 text-pure-white hover:bg-pure-white/20",
             )}
           >
             <Info className="h-3.5 w-3.5" aria-hidden="true" />
@@ -307,7 +303,7 @@ export function ManufacturingJourney3D({
             type="button"
             onClick={() => handleZoom(-0.9)}
             aria-label="Zoom in"
-            className="inline-flex h-9 w-9 items-center justify-center border border-metallic-silver/30 text-metallic-silver transition-colors hover:border-white hover:text-white"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-pure-white/10 text-pure-white transition-colors hover:bg-industrial-yellow hover:text-carbon-black"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -315,7 +311,7 @@ export function ManufacturingJourney3D({
             type="button"
             onClick={() => handleZoom(0.9)}
             aria-label="Zoom out"
-            className="inline-flex h-9 w-9 items-center justify-center border border-metallic-silver/30 text-metallic-silver transition-colors hover:border-white hover:text-white"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-pure-white/10 text-pure-white transition-colors hover:bg-industrial-yellow hover:text-carbon-black"
           >
             <Minus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -323,7 +319,7 @@ export function ManufacturingJourney3D({
             type="button"
             onClick={handleReset}
             aria-label="Reset model view"
-            className="inline-flex min-h-9 items-center gap-1.5 border border-metallic-silver/30 px-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-metallic-silver transition-colors hover:border-white hover:text-white"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-pure-white/10 px-3.5 text-xs font-semibold text-pure-white transition-colors hover:bg-industrial-yellow hover:text-carbon-black"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Reset</span>
@@ -331,10 +327,10 @@ export function ManufacturingJourney3D({
         </div>
       </div>
 
-      <p className="text-[11px] leading-relaxed text-metallic-silver/85">
+      <p className="text-xs leading-relaxed text-light-text/85">
         Procedural die-set illustration — not a client-approved CAD/GLB model.
-        Wheel scrolling moves the page normally; use drag to rotate and{" "}
-        <span className="text-white">+/−</span> to zoom.
+        Wheel scrolling moves the page normally; drag to rotate and use +/− to
+        zoom.
         {lowPower ? " Simplified rendering active for device performance." : ""}
       </p>
     </div>

@@ -9,37 +9,37 @@ const GALLERY_ITEMS = [
   {
     src: "/images/services/press-tools.jpg",
     alt: "Representative progressive steel press tool die assembly",
-    caption: "Press Tooling — Representative Visual",
+    caption: "Press tooling — representative visual",
     span: "lg:col-span-7 lg:row-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[28rem]",
   },
   {
     src: "/images/services/cnc-wire-cut.jpg",
     alt: "Representative CNC wire cut EDM machining visual",
-    caption: "Wire Cut EDM — Representative Visual",
+    caption: "Wire cut EDM — representative visual",
     span: "lg:col-span-5 aspect-[16/10]",
   },
   {
     src: "/images/services/plastic-moulds.jpg",
     alt: "Representative plastic injection mould cavity block",
-    caption: "Mould Tooling — Representative Visual",
+    caption: "Mould tooling — representative visual",
     span: "lg:col-span-5 aspect-[16/10]",
   },
   {
     src: "/images/services/jigs-fixtures.jpg",
     alt: "Representative industrial jig and clamping fixture assembly",
-    caption: "Jig & Fixture — Representative Visual",
+    caption: "Jig and fixture — representative visual",
     span: "lg:col-span-4 aspect-[4/3]",
   },
   {
     src: "/images/services/standard-die-sets.jpg",
     alt: "Representative standard steel die set assembly",
-    caption: "Die Set — Representative Visual",
+    caption: "Die set — representative visual",
     span: "lg:col-span-4 aspect-[4/3]",
   },
   {
     src: "/images/services/jig-boring.jpg",
     alt: "Representative vertical jig boring operation visual",
-    caption: "Jig Boring — Representative Visual",
+    caption: "Jig boring — representative visual",
     span: "lg:col-span-4 aspect-[4/3]",
   },
 ] as const;
@@ -48,21 +48,21 @@ export function GalleryShowcaseSection() {
   return (
     <section
       id="gallery"
-      className="relative border-b border-border-light bg-metallic-grey py-20 sm:py-24 lg:py-28"
+      className="relative border-b border-border-neutral bg-off-white py-20 sm:py-24 lg:py-28"
     >
       <Container>
         <SectionHeading
-          eyebrow="Product Gallery"
-          title="Representative Tooling Imagery"
+          eyebrow="Project Gallery"
+          title="Representative tooling imagery"
           description="Visual direction showcasing representative tooling categories — not verified completed ALFA Engineering projects. Authentic photographs will replace these frames once supplied."
           tone="light"
           action={
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-dark-heading transition-colors hover:text-engineering-red"
+              className="inline-flex items-center gap-2 rounded-full border border-carbon-black/25 bg-pure-white px-5 py-2.5 text-sm font-semibold text-carbon-black transition-colors hover:border-carbon-black hover:bg-carbon-black hover:text-pure-white"
             >
-              <span>Open Full Gallery</span>
-              <ArrowRight className="h-4 w-4 text-engineering-red" aria-hidden="true" />
+              <span>Open gallery</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           }
         />
@@ -72,7 +72,7 @@ export function GalleryShowcaseSection() {
             {GALLERY_ITEMS.map((item) => (
               <figure
                 key={item.src}
-                className={`group relative overflow-hidden rounded-[4px] border border-border-light bg-industrial-navy shadow-[0_6px_18px_rgba(16,38,61,0.08)] ${item.span}`}
+                className={`group relative overflow-hidden rounded-[24px] border border-border-neutral bg-deep-charcoal shadow-[0_8px_22px_rgba(21,23,25,0.08)] ${item.span}`}
               >
                 <Image
                   src={item.src}
@@ -83,9 +83,9 @@ export function GalleryShowcaseSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-midnight-black/82 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-carbon-black/82 via-transparent to-transparent"
                 />
-                <figcaption className="absolute right-4 bottom-3.5 left-4 text-xs font-semibold uppercase tracking-[0.12em] text-pure-white">
+                <figcaption className="absolute right-5 bottom-4 left-5 text-sm font-medium text-pure-white">
                   {item.caption}
                 </figcaption>
               </figure>

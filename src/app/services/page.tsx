@@ -20,19 +20,19 @@ export default function ServicesPage() {
     <>
       <PageIntro
         breadcrumbLabel="Services"
-        eyebrow="Engineering Offerings"
-        title="Precision Tooling & Machining Services"
+        eyebrow="Products & Services"
+        title="Precision tooling and machining services"
         description="Select any service category below to review process stages, typical applications, specification status, and request a pre-populated quotation."
       />
 
       <Section surface="grey">
         <Container>
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SERVICE_DETAILS.map((service) => (
               <article
                 key={service.slug}
                 id={service.slug}
-                className="relative scroll-mt-28 overflow-hidden rounded-[4px] border border-border-light bg-pure-white p-6 shadow-[0_6px_22px_rgba(16,38,61,0.06)] sm:p-8"
+                className="relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[20px] border border-border-neutral bg-pure-white shadow-[0_6px_22px_rgba(21,23,25,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-carbon-black/25 hover:shadow-[0_14px_30px_rgba(21,23,25,0.1)]"
               >
                 {service.anchorIds
                   .filter((anchor) => anchor !== service.slug)
@@ -45,75 +45,58 @@ export default function ServicesPage() {
                     />
                   ))}
 
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-industrial-navy lg:col-span-4"
-                  >
-                    {service.image ? (
-                      <Image
-                        src={service.image}
-                        alt={`Representative ${service.title} visual`}
-                        fill
-                        sizes="(min-width: 1024px) 32vw, 100vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                    ) : null}
-                  </Link>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="group relative aspect-[4/3] w-full overflow-hidden bg-deep-charcoal"
+                >
+                  {service.image ? (
+                    <Image
+                      src={service.image}
+                      alt={`Representative ${service.title} visual`}
+                      fill
+                      sizes="(min-width: 1024px) 31vw, (min-width: 768px) 47vw, 100vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  ) : null}
+                </Link>
 
-                  <div className="lg:col-span-8">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-engineering-red">
-                      Service {service.code}
-                    </p>
-                    <h2 className="mt-1.5 font-display text-3xl font-bold uppercase tracking-[0.02em] text-dark-heading sm:text-4xl">
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="transition-colors hover:text-engineering-red"
-                      >
-                        {service.title}
-                      </Link>
-                    </h2>
-                    <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-dark-body">
-                      {service.tagline}
-                    </p>
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="font-display text-[1.4rem] font-semibold leading-snug tracking-[-0.015em] text-primary-text">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="transition-colors hover:text-secondary-text"
+                    >
+                      {service.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-secondary-text">
+                    {service.tagline}
+                  </p>
 
-                    <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-dark-heading sm:grid-cols-2">
-                      {service.applications.slice(0, 2).map((app) => (
-                        <li key={app} className="flex items-start gap-2.5">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-engineering-red"
-                          />
-                          <span>{app}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-3.5">
-                      <Button
-                        href={`/services/${service.slug}`}
-                        variant="primary"
-                        size="md"
-                      >
-                        <span>View Details</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                      <Button
-                        href={`/contact?service=${service.slug}`}
-                        variant="outline-dark"
-                        size="md"
-                      >
-                        <span>Request a Quote</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-border-neutral pt-4">
+                    <Button
+                      href={`/services/${service.slug}`}
+                      variant="primary"
+                      size="sm"
+                    >
+                      <span>View details</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      href={`/contact?service=${service.slug}`}
+                      variant="outline-dark"
+                      size="sm"
+                    >
+                      <span>Quote</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
                   </div>
                 </div>
               </article>
             ))}
           </div>
 
-          <p className="mt-8 text-xs text-dark-body">
+          <p className="mt-8 text-xs text-secondary-text">
             Imagery shown on this directory is representative visual material
             until verified ALFA Engineering photographs are provided.
           </p>

@@ -133,11 +133,11 @@ export function ContactEnquiryForm() {
       <div className="space-y-1">
         <h2
           id="enquiry-form-heading"
-          className="font-display text-2xl font-bold uppercase tracking-[0.03em] text-dark-heading sm:text-3xl"
+          className="font-display text-2xl font-bold tracking-[-0.02em] text-primary-text"
         >
-          Project Enquiry Form
+          Project enquiry form
         </h2>
-        <p className="text-sm text-dark-body">
+        <p className="text-sm text-secondary-text">
           Frontend validation only. No submissions are stored or transmitted to
           a backend yet.
         </p>
