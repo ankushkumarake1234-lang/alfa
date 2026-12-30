@@ -37,7 +37,7 @@ const SERVICE_OPTIONS = COMPANY.services.map((service) => ({
 export function QuoteRequestForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [validated, setValidated] = useState(false);
 
   const validateField = (
     field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
@@ -78,6 +78,7 @@ export function QuoteRequestForm() {
   ) => {
     const field = event.currentTarget;
     const key = field.name as QuoteFieldKey;
+    setValidated(false);
     if (errors[key] && field.checkValidity()) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
@@ -108,13 +109,13 @@ export function QuoteRequestForm() {
     setErrors(nextErrors);
 
     if (firstInvalid) {
-      setSubmitted(false);
+      setValidated(false);
       (firstInvalid as HTMLElement).focus();
       return;
     }
 
-    setSubmitted(true);
-    form.reset();
+    // Do NOT clear form or show a success checkmark — backend submission is not integrated.
+    setValidated(true);
   };
 
   return (
@@ -129,11 +130,11 @@ export function QuoteRequestForm() {
         Request a Quotation Form
       </h3>
 
-      {submitted ? (
+      {validated ? (
         <FormStatusBanner
-          tone="success"
-          title="Quotation details validated (frontend preview only)."
-          description="No backend or spreadsheet integration is connected yet. Please call +91 9325479845 or email alphaengineering49@gmail.com to send your enquiry directly."
+          tone="info"
+          title="Validation passed — enquiry was NOT sent"
+          description="Your inputs are preserved below, but no backend or spreadsheet integration is enabled yet. Please call +91 9325479845, message on WhatsApp, or email alphaengineering49@gmail.com to send this quotation request."
         />
       ) : null}
 
@@ -276,10 +277,10 @@ export function QuoteRequestForm() {
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" variant="primary" size="lg">
           <Send className="h-4 w-4" aria-hidden="true" />
-          <span>Submit Quotation Request</span>
+          <span>Validate Quotation Request</span>
         </Button>
         <p className="text-xs text-metallic-silver">
-          Frontend validation only — backend integration not yet enabled.
+          Frontend validation only — nothing is sent or stored.
         </p>
       </div>
     </form>

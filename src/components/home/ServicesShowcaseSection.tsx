@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/config/company";
+import { resolveServiceSlug } from "@/config/services";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
@@ -40,7 +41,7 @@ export function ServicesShowcaseSection() {
           {featured.map((service) => (
             <Link
               key={service.id}
-              href={`/services#${service.id}`}
+              href={`/services/${resolveServiceSlug(service.id) || service.id}`}
               className="group block"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-metallic-silver/20 bg-navy-elevated">
@@ -91,7 +92,7 @@ export function ServicesShowcaseSection() {
           {secondary.map((service) => (
             <Link
               key={service.id}
-              href={`/services#${service.id}`}
+              href={`/services/${resolveServiceSlug(service.id) || service.id}`}
               className="group grid grid-cols-12 items-center gap-4 border-b border-metallic-silver/15 py-6 transition-colors hover:bg-navy-elevated/60 sm:gap-5 sm:px-2"
             >
               <div className="relative col-span-4 aspect-[4/3] overflow-hidden border border-metallic-silver/18 bg-navy-elevated sm:col-span-3">

@@ -35,7 +35,7 @@ export function ContactEnquiryForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [selectedService, setSelectedService] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [validated, setValidated] = useState(false);
 
   // Automatically populate the selected service when arriving via ?service=<slug>
   useEffect(() => {
@@ -85,6 +85,7 @@ export function ContactEnquiryForm() {
   ) => {
     const field = event.currentTarget;
     const key = field.name as FieldKey;
+    setValidated(false);
     if (errors[key] && field.checkValidity()) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
@@ -115,14 +116,13 @@ export function ContactEnquiryForm() {
     setErrors(nextErrors);
 
     if (firstInvalid) {
-      setSubmitted(false);
+      setValidated(false);
       (firstInvalid as HTMLElement).focus();
       return;
     }
 
-    setSubmitted(true);
-    form.reset();
-    setSelectedService("");
+    // Do NOT clear form or show a success checkmark — backend submission is not integrated.
+    setValidated(true);
   };
 
   const preselectedLabel = SERVICE_DETAILS.find(
@@ -150,11 +150,11 @@ export function ContactEnquiryForm() {
         </p>
       </div>
 
-      {submitted ? (
+      {validated ? (
         <FormStatusBanner
-          tone="success"
-          title="Form validation passed (frontend preview only)."
-          description="Backend integration is not connected. Please call +91 9325479845 or email alphaengineering49@gmail.com to submit your enquiry."
+          tone="info"
+          title="Validation passed — enquiry was NOT sent"
+          description="Your details are preserved below because backend submission is not connected yet. Please call +91 9325479845, message on WhatsApp, or email alphaengineering49@gmail.com to submit your enquiry."
         />
       ) : preselectedLabel ? (
         <FormStatusBanner

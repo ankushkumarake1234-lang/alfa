@@ -103,7 +103,7 @@ export default function InfrastructurePage() {
                 </div>
 
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-industrial-red">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red-text">
                     {machine.section}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.03em] text-white">

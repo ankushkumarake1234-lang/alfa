@@ -224,7 +224,7 @@ export function ManufacturingJourney3D({
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-industrial-red">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-red-text">
                   Component {activeHotspot.label}
                 </p>
                 <p className="font-display text-lg font-bold uppercase tracking-[0.04em] text-white">

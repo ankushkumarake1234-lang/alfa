@@ -14,6 +14,7 @@
   --color-blue-border: #24476b;
   --color-silver-dim: #737d89;
   --color-red-hover: #a8181e;
+  --color-red-text: #ff8a8e;
 
   /* Typography */
   --font-display: var(--font-barlow-condensed), "Barlow Condensed", Arial, sans-serif;

@@ -194,7 +194,7 @@ export function ManufacturingJourneySection() {
                           {step.description}
                         </p>
 
-                        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-metallic-silver/75">
+                        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-metallic-silver">
                           {step.stageCue}
                         </p>
                       </div>

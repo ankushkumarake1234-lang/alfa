@@ -32,7 +32,7 @@ export function FormField({
       >
         {label}
         {required ? (
-          <span className="ml-1 text-industrial-red" aria-hidden="true">
+          <span className="ml-1 text-red-text" aria-hidden="true">
             *
           </span>
         ) : null}

@@ -28,13 +28,12 @@ export function HeroSection() {
       if (revealEls && revealEls.length > 0) {
         gsap.fromTo(
           revealEls,
-          { y: 24, opacity: 0 },
+          { y: 18 },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.85,
+            duration: 0.7,
             ease: "power3.out",
-            stagger: 0.1,
+            stagger: 0.08,
             clearProps: "transform",
           },
         );

@@ -124,7 +124,7 @@ export default function AboutPage() {
                 key={pillar.code}
                 className="border-t-2 border-metallic-silver/25 pt-6 transition-colors hover:border-industrial-red"
               >
-                <span className="font-mono text-xs tracking-[0.18em] text-industrial-red">
+                <span className="font-mono text-xs tracking-[0.18em] text-red-text">
                   {pillar.code}
                 </span>
                 <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-[0.03em] text-white">

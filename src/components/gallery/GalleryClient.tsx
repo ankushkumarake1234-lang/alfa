@@ -108,7 +108,7 @@ export function GalleryClient() {
               <span
                 className={cn(
                   "font-mono text-[11px]",
-                  isActive ? "text-white/90" : "text-metallic-silver/70",
+                  isActive ? "text-white" : "text-metallic-silver",
                 )}
               >
                 {count}
@@ -184,7 +184,7 @@ export function GalleryClient() {
           <div className="flex flex-col">
             <div className="flex items-center justify-between gap-4 border-b border-metallic-silver/18 px-5 py-3.5">
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-industrial-red">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-red-text">
                   {activeItem.category} · {(selectedIndex ?? 0) + 1} /{" "}
                   {filteredItems.length}
                 </p>

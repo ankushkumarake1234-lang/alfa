@@ -138,7 +138,7 @@ export default async function ServiceDetailPage({
                 key={phase.step}
                 className="border-t-2 border-metallic-silver/25 pt-6 transition-colors hover:border-industrial-red"
               >
-                <span className="font-mono text-xs tracking-[0.18em] text-industrial-red">
+                <span className="font-mono text-xs tracking-[0.18em] text-red-text">
                   STEP {phase.step}
                 </span>
                 <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-[0.04em] text-white sm:text-2xl">

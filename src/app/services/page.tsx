@@ -66,7 +66,7 @@ export default function ServicesPage() {
                   </Link>
 
                   <div className="lg:col-span-7">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-industrial-red">
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-red-text">
                       Service {service.code}
                     </p>
                     <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[0.025em] text-white sm:text-4xl">
