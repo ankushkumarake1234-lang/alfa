@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { Send } from "lucide-react";
 import { COMPANY } from "@/config/company";
+import { SERVICE_DETAILS, resolveServiceSlug } from "@/config/services";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "./FormField";
 import { TextInput } from "./TextInput";
@@ -11,24 +13,46 @@ import { SelectField } from "./SelectField";
 import { CheckboxField } from "./CheckboxField";
 import { FormStatusBanner } from "./FormStatusBanner";
 
-type FieldErrors = Partial<Record<"name" | "phone" | "email" | "service" | "message", string>>;
+type FieldKey = "name" | "company" | "phone" | "email" | "service" | "message";
+type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const SERVICE_OPTIONS = COMPANY.services.map((service) => ({
-  value: service.id,
+const FIELD_KEYS: readonly FieldKey[] = [
+  "name",
+  "company",
+  "phone",
+  "email",
+  "service",
+  "message",
+];
+
+const SERVICE_OPTIONS = SERVICE_DETAILS.map((service) => ({
+  value: service.slug,
   label: service.title,
 }));
 
 export function ContactEnquiryForm() {
+  const searchParams = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
+  const [selectedService, setSelectedService] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+
+  // Automatically populate the selected service when arriving via ?service=<slug>
+  useEffect(() => {
+    const resolved = resolveServiceSlug(searchParams.get("service"));
+    if (resolved) {
+      setSelectedService(resolved);
+      setErrors((prev) => ({ ...prev, service: undefined }));
+    }
+  }, [searchParams]);
 
   const validateField = (
     field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
   ): string | undefined => {
-    const name = field.name as keyof FieldErrors;
+    const name = field.name as FieldKey;
     if (!field.checkValidity()) {
       if (name === "name") return "Please enter your full name.";
+      if (name === "company") return "Please enter your company name.";
       if (name === "phone") return "Please enter a valid contact phone number.";
       if (name === "email")
         return "Enter an email address in the format name@company.com.";
@@ -45,14 +69,13 @@ export function ContactEnquiryForm() {
     >,
   ) => {
     const field = event.target;
-    const key = field.name as keyof FieldErrors;
-    if (!["name", "phone", "email", "service", "message"].includes(key)) return;
+    const key = field.name as FieldKey;
+    if (!FIELD_KEYS.includes(key)) return;
     if (!field.value) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
       return;
     }
-    const message = validateField(field);
-    setErrors((prev) => ({ ...prev, [key]: message }));
+    setErrors((prev) => ({ ...prev, [key]: validateField(field) }));
   };
 
   const handleInput = (
@@ -61,7 +84,7 @@ export function ContactEnquiryForm() {
     >,
   ) => {
     const field = event.currentTarget;
-    const key = field.name as keyof FieldErrors;
+    const key = field.name as FieldKey;
     if (errors[key] && field.checkValidity()) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
@@ -73,23 +96,21 @@ export function ContactEnquiryForm() {
     if (!form) return;
 
     const nextErrors: FieldErrors = {};
-    const fields = form.querySelectorAll<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >("input[name], select[name], textarea[name]");
-
     let firstInvalid: HTMLElement | null = null;
 
-    fields.forEach((field) => {
-      const key = field.name as keyof FieldErrors;
-      if (!["name", "phone", "email", "service", "message"].includes(key)) {
-        return;
-      }
-      const message = validateField(field);
-      if (message) {
-        nextErrors[key] = message;
-        if (!firstInvalid) firstInvalid = field;
-      }
-    });
+    form
+      .querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >("input[name], select[name], textarea[name]")
+      .forEach((field) => {
+        const key = field.name as FieldKey;
+        if (!FIELD_KEYS.includes(key)) return;
+        const message = validateField(field);
+        if (message) {
+          nextErrors[key] = message;
+          if (!firstInvalid) firstInvalid = field;
+        }
+      });
 
     setErrors(nextErrors);
 
@@ -101,7 +122,12 @@ export function ContactEnquiryForm() {
 
     setSubmitted(true);
     form.reset();
+    setSelectedService("");
   };
+
+  const preselectedLabel = SERVICE_DETAILS.find(
+    (s) => s.slug === selectedService,
+  )?.title;
 
   return (
     <form
@@ -119,8 +145,8 @@ export function ContactEnquiryForm() {
           Project Enquiry Form
         </h2>
         <p className="text-sm text-metallic-silver">
-          Frontend-only accessible form component prepared for Phase 2. No
-          submissions are stored or transmitted yet.
+          Frontend validation only. No submissions are stored or transmitted to
+          a backend yet.
         </p>
       </div>
 
@@ -128,13 +154,19 @@ export function ContactEnquiryForm() {
         <FormStatusBanner
           tone="success"
           title="Form validation passed (frontend preview only)."
-          description="Backend submission and Google Sheets integration are intentionally not enabled in Phase 1. Please contact ALFA Engineering directly via phone or email for live enquiries."
+          description="Backend integration is not connected. Please call +91 9325479845 or email alphaengineering49@gmail.com to submit your enquiry."
+        />
+      ) : preselectedLabel ? (
+        <FormStatusBanner
+          tone="info"
+          title={`Selected service: ${preselectedLabel}`}
+          description="Automatically populated from the service page. Complete the remaining fields to validate your enquiry."
         />
       ) : (
         <FormStatusBanner
           tone="info"
           title="Preview mode — no backend connected"
-          description="Use this accessible form to test validation. For immediate enquiries, please call +91 9325479845 or email alphaengineering49@gmail.com."
+          description="For immediate enquiries, please call +91 9325479845 or email alphaengineering49@gmail.com."
         />
       )}
 
@@ -160,6 +192,26 @@ export function ContactEnquiryForm() {
         </FormField>
 
         <FormField
+          id="enquiry-company"
+          label="Company Name"
+          errorMessage={errors.company}
+        >
+          <TextInput
+            id="enquiry-company"
+            name="company"
+            autoComplete="organization"
+            enterKeyHint="next"
+            placeholder="Organization or firm (optional)"
+            hasError={Boolean(errors.company)}
+            errorId="enquiry-company-error"
+            onBlur={handleBlur}
+            onInput={handleInput}
+          />
+        </FormField>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <FormField
           id="enquiry-phone"
           label="Phone Number"
           required
@@ -183,9 +235,7 @@ export function ContactEnquiryForm() {
             onInput={handleInput}
           />
         </FormField>
-      </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <FormField
           id="enquiry-email"
           label="Email Address"
@@ -211,30 +261,34 @@ export function ContactEnquiryForm() {
             onInput={handleInput}
           />
         </FormField>
-
-        <FormField
-          id="enquiry-service"
-          label="Service Required"
-          required
-          errorMessage={errors.service}
-        >
-          <SelectField
-            id="enquiry-service"
-            name="service"
-            required
-            placeholder="Select a service"
-            options={SERVICE_OPTIONS}
-            hasError={Boolean(errors.service)}
-            errorId="enquiry-service-error"
-            onBlur={handleBlur}
-            onChange={handleInput}
-          />
-        </FormField>
       </div>
 
       <FormField
+        id="enquiry-service"
+        label="Service Required"
+        required
+        errorMessage={errors.service}
+      >
+        <SelectField
+          id="enquiry-service"
+          name="service"
+          required
+          value={selectedService}
+          placeholder="Select a service"
+          options={SERVICE_OPTIONS}
+          hasError={Boolean(errors.service)}
+          errorId="enquiry-service-error"
+          onBlur={handleBlur}
+          onChange={(event) => {
+            setSelectedService(event.target.value);
+            handleInput(event);
+          }}
+        />
+      </FormField>
+
+      <FormField
         id="enquiry-message"
-        label="Requirement Details"
+        label="Project Requirements"
         required
         hint="Outline component type, expected material, or drawing availability"
         errorMessage={errors.message}

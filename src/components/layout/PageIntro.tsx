@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 
 export interface PageIntroProps {
   breadcrumbLabel: string;
+  parentBreadcrumb?: { label: string; href: string };
   eyebrow: string;
   title: string;
   description: string;
@@ -13,22 +14,38 @@ export interface PageIntroProps {
 
 export function PageIntro({
   breadcrumbLabel,
+  parentBreadcrumb,
   eyebrow,
   title,
   description,
-  statusLabel = "Phase 1 Route Shell",
+  statusLabel,
 }: PageIntroProps) {
   return (
     <section className="relative border-b border-metallic-silver/15 bg-hero-lighting bg-machined-grid py-14 sm:py-20">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-metallic-silver">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-metallic-silver">
               <li>
                 <Link href="/" className="transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
+              {parentBreadcrumb ? (
+                <>
+                  <li aria-hidden="true">
+                    <ChevronRight className="h-3.5 w-3.5 text-metallic-silver/60" />
+                  </li>
+                  <li>
+                    <Link
+                      href={parentBreadcrumb.href}
+                      className="transition-colors hover:text-white"
+                    >
+                      {parentBreadcrumb.label}
+                    </Link>
+                  </li>
+                </>
+              ) : null}
               <li aria-hidden="true">
                 <ChevronRight className="h-3.5 w-3.5 text-metallic-silver/60" />
               </li>
@@ -38,7 +55,7 @@ export function PageIntro({
             </ol>
           </nav>
 
-          <Badge variant="metallic">{statusLabel}</Badge>
+          {statusLabel ? <Badge variant="metallic">{statusLabel}</Badge> : null}
         </div>
 
         <div className="mt-8 max-w-3xl">

@@ -4,7 +4,7 @@ export interface ServiceDefinition {
   title: string;
   shortDescription: string;
   summary: string;
-  image: string;
+  image?: string;
   placeholderImage: string;
   modelSlot: string;
   isRepresentativeMedia: boolean;
@@ -116,7 +116,7 @@ export const COMPANY = {
         "Multi-plate steel mould base assemblies prepared for cavity machining and long-run alignment.",
       summary:
         "Machined steel mould bases built to support mould makers and production tool rooms. Verified sizing and steel grades will be added upon confirmation.",
-      image: "/images/services/mould-bases.jpg",
+      image: undefined,
       placeholderImage: "/images/services/mould-bases.jpg",
       modelSlot: "/models/mould-base.glb",
       isRepresentativeMedia: true,
